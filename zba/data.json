@@ -3,7 +3,7 @@
     "title": "浙BA 2026 城市篮球争霸赛",
     "subtitle": "2026 浙江省城市篮球联赛 · 省级争霸赛",
     "season": "第二届",
-    "updatedAt": "2026-12-03 09:57",
+    "updatedAt": "2026-12-03 22:27",
     "source": "浙江省篮协大数据平台（官方接口实时同步）",
     "note": "小组赛 4 组 × 7 队主客场双循环，共 14 轮 168 场；各组前四晋级 16 强",
     "syncMode": "full",
@@ -75,58 +75,58 @@
       "name": "B组",
       "teams": [
         {
+          "team": "永康队",
+          "w": 9,
+          "l": 3,
+          "pts": 21,
+          "logo": "https://oss.hzjyty.com/upfile/20260831/8491ae431c3843b99dc2083c7b27bd35.jpg?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
+          "rank": 1
+        },
+        {
+          "team": "瑞安队",
+          "w": 9,
+          "l": 3,
+          "pts": 21,
+          "logo": "https://oss.hzjyty.com/upfile/20260811/24d22d90fb3741b8bb393114d9afac47.PNG?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
+          "rank": 2
+        },
+        {
           "team": "丽水队",
           "w": 9,
           "l": 3,
           "pts": 21,
           "logo": "https://oss.hzjyty.com/upfile/20260814/2104870258514d9d88cf6015955a535b.png?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
-          "rank": 1
-        },
-        {
-          "team": "永康队",
-          "w": 9,
-          "l": 2,
-          "pts": 20,
-          "logo": "https://oss.hzjyty.com/upfile/20260831/8491ae431c3843b99dc2083c7b27bd35.jpg?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
-          "rank": 2
-        },
-        {
-          "team": "瑞安队",
-          "w": 8,
-          "l": 3,
-          "pts": 19,
-          "logo": "https://oss.hzjyty.com/upfile/20260811/24d22d90fb3741b8bb393114d9afac47.PNG?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
           "rank": 3
         },
         {
           "team": "临海队",
-          "w": 6,
+          "w": 7,
           "l": 5,
-          "pts": 17,
+          "pts": 19,
           "logo": "https://oss.hzjyty.com/upfile/20260815/467155a0df7e4461853ca9b19fef96d6.jpg?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
           "rank": 4
         },
         {
           "team": "绍兴队",
-          "w": 5,
+          "w": 6,
           "l": 6,
-          "pts": 16,
+          "pts": 18,
           "logo": "https://oss.hzjyty.com/upfile/20260818/63acd9a649ab4dd2aa1b31745efa7b29.png?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
           "rank": 5
         },
         {
           "team": "舟山队",
           "w": 1,
-          "l": 10,
-          "pts": 12,
+          "l": 11,
+          "pts": 13,
           "logo": "https://oss.hzjyty.com/upfile/20260811/452a74455a7d4d698065eecf063c1638.jpg?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
           "rank": 6
         },
         {
           "team": "临安队",
           "w": 1,
-          "l": 10,
-          "pts": 12,
+          "l": 11,
+          "pts": 13,
           "logo": "https://oss.hzjyty.com/upfile/20260831/ea425e63467a4ce893cdb2c7e3e8a090.jpg?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
           "rank": 7
         }
@@ -270,33 +270,33 @@
     },
     {
       "rank": 3,
+      "name": "金子淏",
+      "team": "临海队",
+      "pts": 263
+    },
+    {
+      "rank": 4,
+      "name": "吕升平",
+      "team": "临安队",
+      "pts": 255
+    },
+    {
+      "rank": 5,
       "name": "练张钦",
       "team": "云和队",
       "pts": 250
     },
     {
-      "rank": 4,
+      "rank": 6,
       "name": "李聪聪",
       "team": "海宁队",
       "pts": 247
     },
     {
-      "rank": 5,
+      "rank": 7,
       "name": "周煜航",
       "team": "江山队",
       "pts": 245
-    },
-    {
-      "rank": 6,
-      "name": "金子淏",
-      "team": "临海队",
-      "pts": 230
-    },
-    {
-      "rank": 7,
-      "name": "吕升平",
-      "team": "临安队",
-      "pts": 225
     },
     {
       "rank": 8,
@@ -2086,8 +2086,8 @@
       "home": "瑞安队",
       "away": "舟山队",
       "group": "B组",
-      "hs": null,
-      "as": null
+      "hs": 91,
+      "as": 69
     },
     {
       "no": 162,
@@ -2097,8 +2097,8 @@
       "home": "临海队",
       "away": "永康队",
       "group": "B组",
-      "hs": null,
-      "as": null
+      "hs": 79,
+      "as": 71
     },
     {
       "no": 163,
@@ -2108,8 +2108,8 @@
       "home": "临安队",
       "away": "绍兴队",
       "group": "B组",
-      "hs": null,
-      "as": null
+      "hs": 71,
+      "as": 83
     },
     {
       "no": 164,
@@ -2168,6 +2168,30 @@
     }
   ],
   "results": [
+    {
+      "date": "12-03",
+      "home": "临安队",
+      "away": "绍兴队",
+      "hs": 71,
+      "as": 83,
+      "group": "B组"
+    },
+    {
+      "date": "12-03",
+      "home": "临海队",
+      "away": "永康队",
+      "hs": 79,
+      "as": 71,
+      "group": "B组"
+    },
+    {
+      "date": "12-03",
+      "home": "瑞安队",
+      "away": "舟山队",
+      "hs": 91,
+      "as": 69,
+      "group": "B组"
+    },
     {
       "date": "12-02",
       "home": "义乌队",
