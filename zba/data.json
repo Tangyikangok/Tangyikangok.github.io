@@ -3,10 +3,11 @@
     "title": "浙BA 2026 城市篮球争霸赛",
     "subtitle": "2026 浙江省城市篮球联赛 · 省级争霸赛",
     "season": "第二届",
-    "updatedAt": "2026-12-02 05:56",
+    "updatedAt": "2026-12-03 09:48",
     "source": "浙江省篮协大数据平台（官方接口实时同步）",
     "note": "小组赛 4 组 × 7 队主客场双循环，共 14 轮 168 场；各组前四晋级 16 强",
-    "syncMode": "full"
+    "syncMode": "full",
+    "standingsSource": "computed"
   },
   "groups": [
     {
@@ -196,58 +197,58 @@
       "name": "D组",
       "teams": [
         {
+          "team": "苍南队",
+          "w": 10,
+          "l": 2,
+          "pts": 22,
+          "logo": "https://oss.hzjyty.com/upfile/20260810/424e77bebd794d5f8c79180d93f89684.jpg?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
+          "rank": 1
+        },
+        {
           "team": "富阳队",
           "w": 9,
           "l": 3,
           "pts": 21,
           "logo": "https://oss.hzjyty.com/upfile/20260818/b1f06f197fdd4e03aaf9beb736a4f0cf.png?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
-          "rank": 1
-        },
-        {
-          "team": "苍南队",
-          "w": 9,
-          "l": 2,
-          "pts": 20,
-          "logo": "https://oss.hzjyty.com/upfile/20260810/424e77bebd794d5f8c79180d93f89684.jpg?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
           "rank": 2
         },
         {
           "team": "宁波队",
           "w": 6,
-          "l": 5,
-          "pts": 17,
+          "l": 6,
+          "pts": 18,
           "logo": "https://oss.hzjyty.com/upfile/20260817/6f2f73b7c97d41c7bc026e1ae80208fb.jpg?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
           "rank": 3
         },
         {
           "team": "义乌队",
-          "w": 5,
+          "w": 6,
           "l": 6,
-          "pts": 16,
+          "pts": 18,
           "logo": "https://oss.hzjyty.com/upfile/20260831/f0021b0b29ce40d1b5ecba9c14f49738.jpg?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
           "rank": 4
         },
         {
           "team": "嘉兴队",
           "w": 5,
-          "l": 6,
-          "pts": 16,
+          "l": 7,
+          "pts": 17,
           "logo": "https://oss.hzjyty.com/upfile/20260810/18345391190840b78ceddbed82ab8c16.jpg?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
           "rank": 5
         },
         {
           "team": "湖州队",
-          "w": 4,
+          "w": 5,
           "l": 7,
-          "pts": 15,
+          "pts": 17,
           "logo": "https://oss.hzjyty.com/upfile/20260816/640ed9c29a9e4c5aaa68df963b03d141.png?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
           "rank": 6
         },
         {
           "team": "云和队",
           "w": 1,
-          "l": 10,
-          "pts": 12,
+          "l": 11,
+          "pts": 13,
           "logo": "https://oss.hzjyty.com/upfile/20260811/e3a063a394a44ffe93f0d5ca69b1c27a.jpg?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
           "rank": 7
         }
@@ -2052,8 +2053,8 @@
       "home": "宁波队",
       "away": "湖州队",
       "group": "D组",
-      "hs": null,
-      "as": null
+      "hs": 75,
+      "as": 91
     },
     {
       "no": 159,
@@ -2063,8 +2064,8 @@
       "home": "云和队",
       "away": "苍南队",
       "group": "D组",
-      "hs": null,
-      "as": null
+      "hs": 74,
+      "as": 85
     },
     {
       "no": 160,
@@ -2074,8 +2075,8 @@
       "home": "义乌队",
       "away": "嘉兴队",
       "group": "D组",
-      "hs": null,
-      "as": null
+      "hs": 82,
+      "as": 80
     },
     {
       "no": 161,
@@ -2167,6 +2168,30 @@
     }
   ],
   "results": [
+    {
+      "date": "12-02",
+      "home": "义乌队",
+      "away": "嘉兴队",
+      "hs": 82,
+      "as": 80,
+      "group": "D组"
+    },
+    {
+      "date": "12-02",
+      "home": "云和队",
+      "away": "苍南队",
+      "hs": 74,
+      "as": 85,
+      "group": "D组"
+    },
+    {
+      "date": "12-02",
+      "home": "宁波队",
+      "away": "湖州队",
+      "hs": 75,
+      "as": 91,
+      "group": "D组"
+    },
     {
       "date": "11-29",
       "home": "丽水队",

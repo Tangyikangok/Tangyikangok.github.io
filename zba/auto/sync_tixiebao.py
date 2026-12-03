@@ -333,6 +333,60 @@ def fetch_schedule(token, team2zone, base_schedule=None):
     return schedule, _results_from(merged), mode
 
 
+def _compute_groups(results, team2zone, base_groups):
+    """用赛果反推积分榜（官方积分榜接口不可用时的兜底）。
+
+    积分规则与官方一致：胜 2 分、负 1 分 → pts = 2*w + l。
+    队伍名单以本地基线为骨架，保证队名/队徽不丢。
+    """
+    stat = {}
+    for m in results:
+        hs, asc = m.get("hs"), m.get("as")
+        if hs is None or asc is None:
+            continue
+        for name, mine, other in ((m.get("home"), hs, asc),
+                                  (m.get("away"), asc, hs)):
+            if not name:
+                continue
+            s = stat.setdefault(name, {"w": 0, "l": 0})
+            if mine > other:
+                s["w"] += 1
+            else:
+                s["l"] += 1
+
+    # 用基线队伍信息打底（队名 → 组 / 队徽），再补统计
+    skeleton = {}
+    for g in base_groups or []:
+        for t in g.get("teams") or []:
+            skeleton[t.get("team")] = {
+                "team": t.get("team"),
+                "logo": t.get("logo") or "",
+                "group": g.get("name") or "",
+            }
+    for team, zone in (team2zone or {}).items():
+        skeleton.setdefault(team, {"team": team, "logo": "", "group": zone})
+
+    by_zone = {}
+    for team, info in skeleton.items():
+        s = stat.get(team, {"w": 0, "l": 0})
+        by_zone.setdefault(info["group"], []).append({
+            "team": team,
+            "w": s["w"],
+            "l": s["l"],
+            "pts": 2 * s["w"] + s["l"],
+            "logo": info["logo"],
+        })
+
+    groups = []
+    for zone in sorted(by_zone.keys(), key=lambda z: ZONE_ORDER.get(z, 99)):
+        teams = sorted(by_zone[zone],
+                       key=lambda t: (-t["pts"], -t["w"], t["l"]))
+        for i, t in enumerate(teams, 1):
+            t["rank"] = i
+        groups.append({"name": zone, "teams": teams})
+    return groups
+
+
 def _results_from(flat):
     """已结束比赛 → results（按时间倒序）。"""
     done = [m for m in flat if m.get("hs") is not None]
@@ -358,28 +412,67 @@ def build(token, source_label="浙江省篮协大数据平台（官方接口实�
         raise ValueError("缺少 token")
     base = base or {}
 
-    groups, team2zone = fetch_standings(token)
+    # 积分榜接口需要登录态（JWT 一过期就 401），但赛程接口是匿名可读的。
+    # 所以这里绝不能因为积分榜挂了就把整次更新放弃 —— 否则赛程/赛果也跟着停。
+    standings_source = "official"
+    team2zone = {}
+    try:
+        groups, team2zone = fetch_standings(token)
+    except Exception as e:
+        standings_source = "computed"
+        groups = []
+        # 队名→分组 的映射从基线补出来，否则赛果里的 group 会全是空
+        for g in base.get("groups") or []:
+            for t in g.get("teams") or []:
+                if t.get("team"):
+                    team2zone.setdefault(t["team"], g.get("name") or "")
+        print("[体协宝] 积分榜接口不可用（%s）" % str(e)[:80])
+        print("[体协宝] → 降级：稍后用赛果自行推算积分榜，赛程与赛果照常更新")
 
     try:
         players = fetch_players(token)
     except Exception as e:
+        players = []
+        print("[体协宝] 球员榜失败，沿用本地基线：%s" % str(e)[:80])
+    if not players:
         players = base.get("players") or []
-        print("[体协宝] 球员榜失败，沿用本地基线 %d 人：%s" % (len(players), e))
+        print("[体协宝] 球员榜为空（多半也是 token 失效），沿用本地基线 %d 人"
+              % len(players))
 
     schedule, results, mode = fetch_schedule(
         token, team2zone, base.get("schedule"))
 
+    if standings_source == "computed":
+        groups = _compute_groups(results, team2zone, base.get("groups"))
+        played = sum(1 for m in schedule if m["hs"] is not None)
+        print("[体协宝] 已按 %d 场赛果推算积分榜（%d 组 / %d 队）"
+              % (played, len(groups), sum(len(g["teams"]) for g in groups)))
+
+    # 分组信息若仍为空（无基线又无积分榜），从赛程里兜底生成
+    if not groups:
+        zone_map = {}
+        for m in schedule:
+            if m.get("group") and m.get("home"):
+                zone_map.setdefault(m["group"], set()).update(
+                    [m["home"], m["away"]])
+        groups = [{"name": z, "teams": [
+            {"team": t, "w": 0, "l": 0, "pts": 0, "logo": "", "rank": i + 1}
+            for i, t in enumerate(sorted(ts))]}
+            for z, ts in sorted(zone_map.items())]
+
     played = sum(1 for m in schedule if m["hs"] is not None)
+    meta = {
+        "title": "浙BA 2026 城市篮球争霸赛",
+        "subtitle": "2026 浙江省城市篮球联赛 · 省级争霸赛",
+        "season": "第二届",
+        "updatedAt": datetime.now(BEIJING).strftime("%Y-%m-%d %H:%M"),
+        "source": source_label,
+        "note": "小组赛 4 组 × 7 队主客场双循环，共 14 轮 168 场；各组前四晋级 16 强",
+        "syncMode": mode,
+        "standingsSource": standings_source,
+    }
     return {
-        "meta": {
-            "title": "浙BA 2026 城市篮球争霸赛",
-            "subtitle": "2026 浙江省城市篮球联赛 · 省级争霸赛",
-            "season": "第二届",
-            "updatedAt": datetime.now(BEIJING).strftime("%Y-%m-%d %H:%M"),
-            "source": source_label,
-            "note": "小组赛 4 组 × 7 队主客场双循环，共 14 轮 168 场；各组前四晋级 16 强",
-            "syncMode": mode,
-        },
+        "meta": meta,
         "groups": groups,
         "players": players,
         "schedule": schedule,
@@ -414,11 +507,15 @@ def main():
         json.dump(data, f, ensure_ascii=False, indent=2)
         f.write("\n")
     b = data
-    print("[体协宝] 同步成功（模式：%s）" % b["meta"].get("syncMode"))
+    print("[体协宝] 同步成功（模式：%s，积分榜：%s）" % (
+        b["meta"].get("syncMode"), b["meta"].get("standingsSource")))
     print("  分组 %d 个，共 %d 队" % (
         len(b["groups"]), sum(len(g["teams"]) for g in b["groups"])))
-    print("  球员榜 %d 人 | 得分王 %s %s分" % (
-        len(b["players"]), b["players"][0]["name"], b["players"][0]["pts"]))
+    if b["players"]:
+        print("  球员榜 %d 人 | 得分王 %s %s分" % (
+            len(b["players"]), b["players"][0]["name"], b["players"][0]["pts"]))
+    else:
+        print("  球员榜 0 人（沿用基线为空）")
     print("  赛程 %d 场（已结束 %d / 未开赛 %d）" % (
         len(b["schedule"]),
         sum(1 for m in b["schedule"] if m["hs"] is not None),
