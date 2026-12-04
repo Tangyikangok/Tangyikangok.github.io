@@ -3,7 +3,7 @@
     "title": "浙BA 2026 城市篮球争霸赛",
     "subtitle": "2026 浙江省城市篮球联赛 · 省级争霸赛",
     "season": "第二届",
-    "updatedAt": "2026-12-04 09:56",
+    "updatedAt": "2026-12-04 22:27",
     "source": "浙江省篮协大数据平台（官方接口实时同步）",
     "note": "小组赛 4 组 × 7 队主客场双循环，共 14 轮 168 场；各组前四晋级 16 强",
     "syncMode": "full",
@@ -14,26 +14,26 @@
       "name": "A组",
       "teams": [
         {
+          "team": "台州队",
+          "w": 9,
+          "l": 3,
+          "pts": 21,
+          "logo": "https://oss.hzjyty.com/upfile/20260818/b5e7d822bd354a9daca3a701bfdd8184.jpg?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
+          "rank": 1
+        },
+        {
           "team": "杭州队",
           "w": 9,
           "l": 3,
           "pts": 21,
           "logo": "https://oss.hzjyty.com/upfile/20260817/ff9c00a4ecf2461ca12d5f8b1ce65c8a.jpg?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
-          "rank": 1
-        },
-        {
-          "team": "台州队",
-          "w": 9,
-          "l": 2,
-          "pts": 20,
-          "logo": "https://oss.hzjyty.com/upfile/20260818/b5e7d822bd354a9daca3a701bfdd8184.jpg?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
           "rank": 2
         },
         {
           "team": "安吉队",
           "w": 7,
-          "l": 4,
-          "pts": 18,
+          "l": 5,
+          "pts": 19,
           "logo": "https://oss.hzjyty.com/upfile/20260816/437777948a054f0a804b0711f9964c9a.png?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
           "rank": 3
         },
@@ -47,17 +47,17 @@
         },
         {
           "team": "余姚队",
-          "w": 5,
+          "w": 6,
           "l": 6,
-          "pts": 16,
+          "pts": 18,
           "logo": "https://oss.hzjyty.com/upfile/20260831/4c654fea05044cf4a9747d47603b3af0.jpg?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
           "rank": 5
         },
         {
           "team": "普陀队",
-          "w": 3,
+          "w": 4,
           "l": 8,
-          "pts": 14,
+          "pts": 16,
           "logo": "https://oss.hzjyty.com/upfile/20260812/0d3d1a3a3a484bb9a1cd3b4bd7b6ba7a.jpg?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
           "rank": 6
         },
@@ -302,19 +302,19 @@
       "rank": 8,
       "name": "刘卓",
       "team": "安吉队",
-      "pts": 221
+      "pts": 231
     },
     {
       "rank": 9,
       "name": "徐梓凯",
       "team": "台州队",
-      "pts": 199
+      "pts": 219
     },
     {
       "rank": 10,
-      "name": "陈允龙",
-      "team": "苍南队",
-      "pts": 196
+      "name": "翁豪泽",
+      "team": "普陀队",
+      "pts": 212
     }
   ],
   "schedule": [
@@ -2119,8 +2119,8 @@
       "home": "普陀队",
       "away": "台州队",
       "group": "A组",
-      "hs": null,
-      "as": null
+      "hs": 84,
+      "as": 73
     },
     {
       "no": 165,
@@ -2130,8 +2130,8 @@
       "home": "安吉队",
       "away": "余姚队",
       "group": "A组",
-      "hs": null,
-      "as": null
+      "hs": 61,
+      "as": 76
     },
     {
       "no": 166,
@@ -2168,6 +2168,22 @@
     }
   ],
   "results": [
+    {
+      "date": "12-04",
+      "home": "安吉队",
+      "away": "余姚队",
+      "hs": 61,
+      "as": 76,
+      "group": "A组"
+    },
+    {
+      "date": "12-04",
+      "home": "普陀队",
+      "away": "台州队",
+      "hs": 84,
+      "as": 73,
+      "group": "A组"
+    },
     {
       "date": "12-03",
       "home": "临安队",
