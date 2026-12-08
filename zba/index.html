@@ -315,7 +315,7 @@ tbody tr.q:hover { background:rgba(34,197,94,.1); }
   padding:1px 9px; border-radius:6px; flex:none;
 }
 .ko-time { margin-left:auto; font-size:.62rem; color:#8892a4; font-variant-numeric:tabular-nums; }
-.ko-cols, .ko-line { display:grid; grid-template-columns:1fr 64px 64px 52px; align-items:center; gap:6px; }
+.ko-cols, .ko-line { display:grid; grid-template-columns:1fr 58px 58px 58px 50px; align-items:center; gap:5px; }
 .ko-cols { font-size:.6rem; color:#5f6b7f; letter-spacing:.05em; padding-bottom:5px; text-align:center; }
 .ko-cols span:first-child { text-align:left; }
 .ko-line { padding:5px 0; border-top:1px solid rgba(255,255,255,.04); }
@@ -415,7 +415,7 @@ tbody tr.q:hover { background:rgba(34,197,94,.1); }
   .ko-note { font-size:.7rem; margin:-6px 0 14px; }
   .ko-side { gap:9px; }
   .ko-card { padding:10px 12px; border-radius:12px; }
-  .ko-cols, .ko-line { grid-template-columns:1fr 44px 44px 36px; gap:4px; }
+  .ko-cols, .ko-line { grid-template-columns:1fr 40px 40px 40px 34px; gap:3px; }
   .ko-cols { font-size:.54rem; }
   .ko-t { font-size:.76rem; gap:5px; }
   .ko-t i { font-size:.5rem; padding:0 4px; }
@@ -1037,16 +1037,20 @@ function renderKo() {
       const tmp = first; first = second; second = tmp;
     }
 
+    // 三局两胜：按场次算胜场，先拿到 2 胜者晋级
     let s1 = 0, s2 = 0, played = 0;
     p.legs.forEach(m => {
       if (m.hs == null || m.as == null) return;
       played++;
-      s1 += m.home === first.t ? m.hs : m.as;
-      s2 += m.home === first.t ? m.as : m.hs;
+      const a = m.home === first.t ? m.hs : m.as;
+      const b = m.home === first.t ? m.as : m.hs;
+      if (a > b) s1++; else if (b > a) s2++;
     });
 
-    const finished = played >= 2 && played === p.legs.length;
-    const winner = finished ? (s1 > s2 ? first.t : (s2 > s1 ? second.t : '')) : '';
+    const winner = s1 >= 2 ? first.t
+      : (s2 >= 2 ? second.t
+      : (played >= 3 && s1 !== s2 ? (s1 > s2 ? first.t : second.t) : ''));
+    const finished = !!winner;
 
     const when = `${p.legs[0].date} ${p.legs[0].time}` +
       (p.legs[1] ? ` / ${p.legs[1].date} ${p.legs[1].time}` : '');
@@ -1078,12 +1082,14 @@ function renderKo() {
       <div class="ko-line${it.winner === team ? ' win' : ''}">
         <span class="ko-t">${logoImg(team, 'ko-logo')}<span class="nm">${esc(team)}</span>` +
           `<i style="color:${color};border:1px solid ${color}44;background:${color}14">${esc(k)}</i></span>
-        ${legCell(team, 0)}${legCell(team, 1)}
+        ${legCell(team, 0)}${legCell(team, 1)}${legCell(team, 2)}
         <span class="ko-sum${it.played ? '' : ' muted'}">${it.played ? sum : '—'}</span>
       </div>`;
     const foot = it.winner
-      ? `<span class="up-tag">${esc(it.winner)} 晋级 8 强</span><span>合计 ${it.s1} : ${it.s2}</span>`
-      : (it.played ? '<span class="lk">首回合结束</span><span>次回合待打</span>' : '<span>未开赛</span>');
+      ? `<span class="up-tag">${esc(it.winner)} 晋级 8 强</span><span>大比分 ${it.s1} : ${it.s2}</span>`
+      : (it.played
+          ? `<span class="lk">${it.s1} : ${it.s2}</span><span>第 ${it.played + 1} 场待打</span>`
+          : '<span>未开赛</span>');
 
     return `
       <div class="ko-card${it.finished ? ' done' : ''}">
@@ -1091,7 +1097,7 @@ function renderKo() {
           <span class="ko-id" style="--qc:${color}">${it.k1[0]}</span>
           <span class="ko-time">${esc(it.when)}</span>
         </div>
-        <div class="ko-cols"><span>队伍</span><span>首回合</span><span>次回合</span><span>合计</span></div>
+        <div class="ko-cols"><span>队伍</span><span>第1场</span><span>第2场</span><span>第3场</span><span>大比分</span></div>
         ${row(it.t1, it.k1, it.s1)}
         ${row(it.t2, it.k2, it.s2)}
         <div class="ko-foot">${foot}</div>
@@ -1128,7 +1134,7 @@ function renderKo() {
     '<svg class="ko-lines" id="koLines"></svg>';
 
   const advanced = items.filter(x => x.winner).length;
-  note.innerHTML = 'E/F 左半区 · G/H 右半区 · 主客场两回合，合计得分高者晋级 8 强' +
+  note.innerHTML = 'E/F 左半区 · G/H 右半区 · 三局两胜，先赢两场者晋级 8 强' +
     (advanced ? `（已晋级 <b>${advanced}</b> 席）` : '');
 
   requestAnimationFrame(() => { drawKoLines(); setTimeout(drawKoLines, 260); });
