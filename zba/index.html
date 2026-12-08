@@ -279,9 +279,25 @@ tbody tr.q:hover { background:rgba(34,197,94,.1); }
 .myteam-empty { text-align:center; color:#8892a4; font-size:.82rem; padding:16px 0 6px; }
 
 /* ===== 16强对阵图 ===== */
-.ko-note { font-size:.76rem; color:#8892a4; margin:-10px 0 18px; font-style:italic; letter-spacing:.02em; }
+.ko-note { font-size:.76rem; color:#8892a4; margin:-10px 0 20px; font-style:italic; letter-spacing:.02em; }
 .ko-note b { color:#22c55e; font-style:normal; }
-.ko-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; }
+.ko-bracket { position:relative; display:flex; align-items:center; }
+.ko-side { flex:1 1 0; min-width:0; display:flex; flex-direction:column; gap:12px; }
+.ko-side.left { padding-right:60px; }
+.ko-side.right { padding-left:60px; }
+.ko-mid { flex:0 0 130px; display:flex; align-items:center; justify-content:center; }
+.ko-cup { position:relative; display:flex; }
+.ko-cup svg { width:58px; height:68px; display:block; filter:drop-shadow(0 8px 18px rgba(245,158,11,.16)); }
+.ko-cup-lb {
+  position:absolute; left:50%; transform:translateX(-50%); top:calc(100% + 6px);
+  font-size:.64rem; font-weight:800; letter-spacing:.2em; color:#f5c26b;
+  white-space:nowrap; text-indent:.2em;
+}
+.ko-cup-sub {
+  position:absolute; left:50%; transform:translateX(-50%); top:calc(100% + 27px);
+  font-size:.58rem; color:#5f6b7f; letter-spacing:.14em; white-space:nowrap;
+}
+.ko-lines { position:absolute; left:0; top:0; pointer-events:none; }
 .ko-card {
   border:1px solid rgba(255,255,255,.09); border-radius:14px;
   background:rgba(255,255,255,.025); padding:12px 14px;
@@ -294,31 +310,31 @@ tbody tr.q:hover { background:rgba(34,197,94,.1); }
 .ko-card.done { border-color:rgba(34,197,94,.2); }
 .ko-h { display:flex; align-items:center; gap:8px; margin-bottom:7px; }
 .ko-id {
-  font-size:.66rem; font-weight:900; font-style:italic; letter-spacing:.06em;
-  color:#05080f; background:linear-gradient(135deg,#00d4ff,#a855f7);
-  padding:1px 8px; border-radius:6px; flex:none;
+  font-size:.64rem; font-weight:900; font-style:italic; letter-spacing:.06em;
+  color:#05080f; background:var(--qc,#00d4ff);
+  padding:1px 9px; border-radius:6px; flex:none;
 }
-.ko-time { margin-left:auto; font-size:.64rem; color:#8892a4; font-variant-numeric:tabular-nums; }
-.ko-cols, .ko-line { display:grid; grid-template-columns:1fr 58px 58px 46px; align-items:center; gap:6px; }
+.ko-time { margin-left:auto; font-size:.62rem; color:#8892a4; font-variant-numeric:tabular-nums; }
+.ko-cols, .ko-line { display:grid; grid-template-columns:1fr 64px 64px 52px; align-items:center; gap:6px; }
 .ko-cols { font-size:.6rem; color:#5f6b7f; letter-spacing:.05em; padding-bottom:5px; text-align:center; }
 .ko-cols span:first-child { text-align:left; }
 .ko-line { padding:5px 0; border-top:1px solid rgba(255,255,255,.04); }
-.ko-t { display:flex; align-items:center; gap:6px; min-width:0; font-size:.84rem; color:#c9d1de; }
+.ko-t { display:flex; align-items:center; gap:6px; min-width:0; font-size:.82rem; color:#c9d1de; }
 .ko-t .nm { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .ko-t i {
-  font-style:normal; font-size:.56rem; font-weight:800; color:#8892a4;
-  background:rgba(255,255,255,.07); border-radius:5px; padding:0 5px; flex:none;
+  font-style:normal; font-size:.55rem; font-weight:800; letter-spacing:.04em;
+  border-radius:5px; padding:0 5px; flex:none; margin-left:2px;
 }
 .ko-logo { width:18px; height:18px; border-radius:50%; object-fit:cover; flex:none; background:rgba(255,255,255,.08); }
-.ko-lg { text-align:center; font-size:.76rem; color:#7d8798; font-variant-numeric:tabular-nums; }
+.ko-lg { text-align:center; font-size:.74rem; color:#7d8798; font-variant-numeric:tabular-nums; }
 .ko-lg .w { color:#e0e0e0; font-weight:800; }
-.ko-sum { text-align:center; font-weight:900; font-style:italic; font-size:.9rem; color:#f59e0b; font-variant-numeric:tabular-nums; }
+.ko-sum { text-align:center; font-weight:900; font-style:italic; font-size:.88rem; color:#f59e0b; font-variant-numeric:tabular-nums; }
 .ko-sum.muted { color:#5f6b7f; font-weight:600; font-style:normal; }
 .ko-line.win .ko-t { color:#00d4ff; font-weight:800; }
 .ko-line.win .ko-sum { color:#22c55e; }
 .ko-foot {
   margin-top:7px; padding-top:7px; border-top:1px dashed rgba(255,255,255,.08);
-  font-size:.66rem; color:#8892a4; display:flex; align-items:center; gap:6px; flex-wrap:wrap;
+  font-size:.64rem; color:#8892a4; display:flex; align-items:center; gap:6px; flex-wrap:wrap;
 }
 .ko-foot .up-tag {
   font-style:italic; font-weight:800; color:#22c55e;
@@ -326,6 +342,14 @@ tbody tr.q:hover { background:rgba(34,197,94,.1); }
   border-radius:6px; padding:1px 7px;
 }
 .ko-foot .lk { color:#f59e0b; font-style:italic; font-weight:700; }
+
+@media (max-width:900px) {
+  .ko-bracket { display:block; }
+  .ko-side { gap:10px; }
+  .ko-side.left, .ko-side.right { padding:0; }
+  .ko-mid { display:none; }
+  .ko-lines { display:none; }
+}
 
 @media (max-width:1080px) { .grid2 { grid-template-columns:1fr; } }
 @media (max-width:820px) { .myteam-body { grid-template-columns:1fr; gap:18px; } }
@@ -389,12 +413,12 @@ tbody tr.q:hover { background:rgba(34,197,94,.1); }
 
   /* 16强对阵图 */
   .ko-note { font-size:.7rem; margin:-6px 0 14px; }
-  .ko-grid { grid-template-columns:1fr; gap:10px; }
+  .ko-side { gap:9px; }
   .ko-card { padding:10px 12px; border-radius:12px; }
-  .ko-cols, .ko-line { grid-template-columns:1fr 46px 46px 38px; gap:4px; }
-  .ko-cols { font-size:.56rem; }
-  .ko-t { font-size:.78rem; gap:5px; }
-  .ko-t i { display:none; }
+  .ko-cols, .ko-line { grid-template-columns:1fr 44px 44px 36px; gap:4px; }
+  .ko-cols { font-size:.54rem; }
+  .ko-t { font-size:.76rem; gap:5px; }
+  .ko-t i { font-size:.5rem; padding:0 4px; }
   .ko-logo { width:16px; height:16px; }
   .ko-lg { font-size:.7rem; }
   .ko-sum { font-size:.84rem; }
@@ -551,7 +575,7 @@ footer { text-align:center; font-size:.75rem; color:#8892a4; padding:34px 0 8px;
   <div class="card">
     <div class="section-title" style="margin:0 0 16px"><span>16强对阵图</span></div>
     <div class="ko-note" id="koNote">8 组对决 · 主客场两回合 · 两回合合计得分高者晋级 8 强</div>
-    <div class="ko-grid" id="koBox"></div>
+    <div class="ko-bracket" id="koBox"></div>
   </div>
 
   <div class="grid2">
@@ -959,6 +983,16 @@ function matchTag(m) {
   return m.group || '';
 }
 
+// ===== 16 强分区：官方对阵图为 E/F 左半区、G/H 右半区，组内 1v4、2v3 =====
+const KO_SEED = {
+  '台州队': 'E1', '宁海队': 'E2', '安吉队': 'E3', '义乌队': 'E4',
+  '温州队': 'F1', '瑞安队': 'F2', '诸暨队': 'F3', '江山队': 'F4',
+  '永康队': 'G1', '富阳队': 'G2', '丽水队': 'G3', '金华队': 'G4',
+  '苍南队': 'H1', '杭州队': 'H2', '宁波队': 'H3', '临海队': 'H4'
+};
+const KO_Q = { E: '#00d4ff', F: '#a855f7', G: '#22c55e', H: '#f59e0b' };
+const KO_ORDER = ['E', 'F', 'G', 'H'];
+
 // 把跨组比赛按「同一对球队」聚合成两回合对决，按首回合时间排序
 function koPairs() {
   const cross = (appData.schedule || []).filter(m => {
@@ -977,6 +1011,13 @@ function koPairs() {
   return pairs;
 }
 
+// 表里没有的球队（比如换赛季）按顺序均分到 E/F/G/H，组内仍是 1v4、2v3
+function koSeedOf(team, pairIdx, pos) {
+  if (KO_SEED[team]) return KO_SEED[team];
+  const q = KO_ORDER[Math.floor(pairIdx / 2)] || 'E';
+  return q + ((pairIdx % 2) ? (pos ? 3 : 2) : (pos ? 4 : 1));
+}
+
 function renderKo() {
   const box = $('koBox'), note = $('koNote');
   if (!box || !note) return;
@@ -988,71 +1029,160 @@ function renderKo() {
     return;
   }
 
-  let advanced = 0;
-
-  box.innerHTML = pairs.map((p, i) => {
-    const t1 = p.legs[0].home, t2 = p.legs[0].away;
-    const g1 = teamGroup(t1), g2 = teamGroup(t2);
-    const seed = g => g ? g.group.replace('组', '') + g.rank : '';
+  const items = pairs.map((p, i) => {
+    let first = { t: p.legs[0].home, k: koSeedOf(p.legs[0].home, i, 0) };
+    let second = { t: p.legs[0].away, k: koSeedOf(p.legs[0].away, i, 1) };
+    // 同区内种子小的排上面（E1 在 E4 之上）
+    if (second.k[0] === first.k[0] && (+second.k.slice(1)) < (+first.k.slice(1))) {
+      const tmp = first; first = second; second = tmp;
+    }
 
     let s1 = 0, s2 = 0, played = 0;
     p.legs.forEach(m => {
-      if (m.hs === null || m.hs === undefined || m.as === null || m.as === undefined) return;
+      if (m.hs == null || m.as == null) return;
       played++;
-      s1 += m.home === t1 ? m.hs : m.as;
-      s2 += m.home === t1 ? m.as : m.hs;
+      s1 += m.home === first.t ? m.hs : m.as;
+      s2 += m.home === first.t ? m.as : m.hs;
     });
 
     const finished = played >= 2 && played === p.legs.length;
-    const winner = finished ? (s1 > s2 ? t1 : (s2 > s1 ? t2 : '')) : '';
-    if (winner) advanced++;
+    const winner = finished ? (s1 > s2 ? first.t : (s2 > s1 ? second.t : '')) : '';
 
+    const when = `${p.legs[0].date} ${p.legs[0].time}` +
+      (p.legs[1] ? ` / ${p.legs[1].date} ${p.legs[1].time}` : '');
+
+    return {
+      legs: p.legs, t1: first.t, t2: second.t, k1: first.k, k2: second.k,
+      s1, s2, played, finished, winner, when
+    };
+  });
+
+  // 按 E → F → G → H、区内 1 → 4 排序；左半区 E/F，右半区 G/H
+  items.sort((a, b) => {
+    const qi = KO_ORDER.indexOf(a.k1[0]) - KO_ORDER.indexOf(b.k1[0]);
+    return qi || ((+a.k1.slice(1)) - (+b.k1.slice(1)));
+  });
+
+  const card = it => {
+    const color = KO_Q[it.k1[0]] || '#00d4ff';
     const legCell = (team, idx) => {
-      const m = p.legs[idx];
-      if (!m || m.hs === null || m.hs === undefined) return '<span class="ko-lg">—</span>';
+      const m = it.legs[idx];
+      if (!m || m.hs == null || m.as == null) return '<span class="ko-lg">—</span>';
       const me = m.home === team ? m.hs : m.as;
       const op = m.home === team ? m.as : m.hs;
       return me > op
         ? `<span class="ko-lg"><b class="w">${me}:${op}</b></span>`
         : `<span class="ko-lg">${me}:${op}</span>`;
     };
-
-    const when = `${p.legs[0].date} ${p.legs[0].time}` +
-      (p.legs[1] ? ` / ${p.legs[1].date} ${p.legs[1].time}` : '');
-
-    const foot = winner
-      ? `<span class="up-tag">${esc(winner)} 晋级 8 强</span><span>合计 ${s1} : ${s2}</span>`
-      : (played ? '<span class="lk">首回合结束</span><span>次回合待打</span>' : '<span>未开赛</span>');
-
-    const row = (team, g, sum) => {
-      const c = g ? (GC[g.group] || '#00d4ff') : '#00d4ff';
-      const tag = g
-        ? `<i style="color:${c};border:1px solid ${c}44;background:${c}14">${esc(seed(g))}</i>`
-        : '';
-      return `
-      <div class="ko-line${winner === team ? ' win' : ''}">
-        <span class="ko-t">${logoImg(team, 'ko-logo')}<span class="nm">${esc(team)}</span>${tag}</span>
+    const row = (team, k, sum) => `
+      <div class="ko-line${it.winner === team ? ' win' : ''}">
+        <span class="ko-t">${logoImg(team, 'ko-logo')}<span class="nm">${esc(team)}</span>` +
+          `<i style="color:${color};border:1px solid ${color}44;background:${color}14">${esc(k)}</i></span>
         ${legCell(team, 0)}${legCell(team, 1)}
-        <span class="ko-sum${played ? '' : ' muted'}">${played ? sum : '—'}</span>
+        <span class="ko-sum${it.played ? '' : ' muted'}">${it.played ? sum : '—'}</span>
       </div>`;
-    };
+    const foot = it.winner
+      ? `<span class="up-tag">${esc(it.winner)} 晋级 8 强</span><span>合计 ${it.s1} : ${it.s2}</span>`
+      : (it.played ? '<span class="lk">首回合结束</span><span>次回合待打</span>' : '<span>未开赛</span>');
 
     return `
-      <div class="ko-card${finished ? ' done' : ''}">
+      <div class="ko-card${it.finished ? ' done' : ''}">
         <div class="ko-h">
-          <span class="ko-id">M${i + 1}</span>
-          <span class="ko-time">${esc(when)}</span>
+          <span class="ko-id" style="--qc:${color}">${it.k1[0]}</span>
+          <span class="ko-time">${esc(it.when)}</span>
         </div>
         <div class="ko-cols"><span>队伍</span><span>首回合</span><span>次回合</span><span>合计</span></div>
-        ${row(t1, g1, s1)}
-        ${row(t2, g2, s2)}
+        ${row(it.t1, it.k1, it.s1)}
+        ${row(it.t2, it.k2, it.s2)}
         <div class="ko-foot">${foot}</div>
       </div>`;
-  }).join('');
+  };
 
-  note.innerHTML = '8 组对决 · 主客场两回合 · 两回合合计得分高者晋级 8 强' +
+  const mid = `<div class="ko-mid">
+      <div class="ko-cup" id="koCup">
+        <svg viewBox="0 0 72 84" aria-hidden="true">
+          <defs>
+            <linearGradient id="koCupG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fde68a"/>
+              <stop offset=".55" stop-color="#f59e0b"/>
+              <stop offset="1" stop-color="#b45309"/>
+            </linearGradient>
+          </defs>
+          <path d="M20 8h32v16a16 16 0 0 1-32 0z" fill="url(#koCupG)"/>
+          <path d="M20 13h-7a10 10 0 0 0 10 11M52 13h7a10 10 0 0 1-10 11" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
+          <rect x="33" y="38" width="6" height="16" rx="2" fill="#b45309"/>
+          <rect x="24" y="54" width="24" height="7" rx="3" fill="#b45309"/>
+          <rect x="19" y="61" width="34" height="9" rx="3" fill="#7c2d12"/>
+        </svg>
+        <span class="ko-cup-lb">总冠军</span>
+        <span class="ko-cup-sub">冠军待定</span>
+      </div>
+    </div>`;
+
+  const left = items.filter(x => x.k1[0] === 'E' || x.k1[0] === 'F');
+  const right = items.filter(x => x.k1[0] === 'G' || x.k1[0] === 'H');
+
+  box.innerHTML =
+    `<div class="ko-side left">${left.map(card).join('')}</div>` + mid +
+    `<div class="ko-side right">${right.map(card).join('')}</div>` +
+    '<svg class="ko-lines" id="koLines"></svg>';
+
+  const advanced = items.filter(x => x.winner).length;
+  note.innerHTML = 'E/F 左半区 · G/H 右半区 · 主客场两回合，合计得分高者晋级 8 强' +
     (advanced ? `（已晋级 <b>${advanced}</b> 席）` : '');
+
+  requestAnimationFrame(() => { drawKoLines(); setTimeout(drawKoLines, 260); });
 }
+
+// 按实际渲染位置画对阵连线（两场汇合 → 两个分区汇合 → 指向冠军）
+function drawKoLines() {
+  const wrap = $('koBox'), svg = $('koLines');
+  if (!wrap || !svg) return;
+  const cup = document.querySelector('#koCup svg');
+  if (!cup || window.innerWidth < 901) { svg.innerHTML = ''; return; }
+
+  const wr = wrap.getBoundingClientRect();
+  if (!wr.width || !wr.height) return;
+  const cr = cup.getBoundingClientRect();
+  const cy = cr.top + cr.height / 2 - wr.top;
+  const d = [];
+
+  const build = (col, dir) => {
+    if (!col) return;
+    const rs = [...col.querySelectorAll('.ko-card')].map(c => {
+      const r = c.getBoundingClientRect();
+      return { x: (dir > 0 ? r.right : r.left) - wr.left, y: r.top + r.height / 2 - wr.top };
+    });
+    if (rs.length < 4) return;
+    const x1 = rs[0].x + dir * 20, x2 = rs[0].x + dir * 40;
+    const join = (a, b, x) => {
+      d.push(`M${a.x} ${a.y}H${x}`, `M${b.x} ${b.y}H${x}`, `M${x} ${a.y}V${b.y}`);
+      return { x, y: (a.y + b.y) / 2 };
+    };
+    const j1 = join(rs[0], rs[1], x1);
+    const j2 = join(rs[2], rs[3], x1);
+    const j3 = join(j1, j2, x2);
+    const tx = (dir > 0 ? cr.left : cr.right) - wr.left - dir * 8;
+    d.push(`M${j3.x} ${j3.y}V${cy}H${tx}`);
+  };
+
+  build(wrap.querySelector('.ko-side.left'), 1);
+  build(wrap.querySelector('.ko-side.right'), -1);
+
+  svg.setAttribute('viewBox', `0 0 ${wr.width} ${wr.height}`);
+  svg.setAttribute('width', wr.width);
+  svg.setAttribute('height', wr.height);
+  const path = d.join('');
+  svg.innerHTML =
+    `<path d="${path}" fill="none" stroke="rgba(0,212,255,.10)" stroke-width="7" stroke-linecap="round"/>` +
+    `<path d="${path}" fill="none" stroke="rgba(120,220,255,.38)" stroke-width="1.3" stroke-linecap="round"/>`;
+}
+
+let koResizeTimer = 0;
+window.addEventListener('resize', () => {
+  clearTimeout(koResizeTimer);
+  koResizeTimer = setTimeout(drawKoLines, 160);
+});
 
 function roundNum(r) {
   return parseInt(String(r).replace(/\D/g, ''), 10) || 0;
