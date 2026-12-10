@@ -3,7 +3,7 @@
     "title": "浙BA 2026 城市篮球争霸赛",
     "subtitle": "2026 浙江省城市篮球联赛 · 省级争霸赛",
     "season": "第二届",
-    "updatedAt": "2026-12-10 12:00",
+    "updatedAt": "2026-12-10 22:27",
     "source": "浙江省篮协大数据平台（官方接口实时同步）",
     "note": "小组赛 4 组 × 7 队主客场双循环，共 14 轮 168 场；各组前四晋级 16 强",
     "syncMode": "full",
@@ -14,19 +14,19 @@
       "name": "A组",
       "teams": [
         {
+          "team": "杭州队",
+          "w": 10,
+          "l": 3,
+          "pts": 23,
+          "logo": "https://oss.hzjyty.com/upfile/20261210/d6e95129a0fa445491758e126480f70a.png?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
+          "rank": 1
+        },
+        {
           "team": "台州队",
           "w": 9,
           "l": 3,
           "pts": 21,
-          "logo": "https://oss.hzjyty.com/upfile/20260818/b5e7d822bd354a9daca3a701bfdd8184.jpg?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
-          "rank": 1
-        },
-        {
-          "team": "杭州队",
-          "w": 9,
-          "l": 3,
-          "pts": 21,
-          "logo": "https://oss.hzjyty.com/upfile/20260817/ff9c00a4ecf2461ca12d5f8b1ce65c8a.jpg?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
+          "logo": "https://oss.hzjyty.com/upfile/20261210/14cfc4767bed41559b00b4276da2c12c.png?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
           "rank": 2
         },
         {
@@ -34,7 +34,7 @@
           "w": 7,
           "l": 5,
           "pts": 19,
-          "logo": "https://oss.hzjyty.com/upfile/20260816/437777948a054f0a804b0711f9964c9a.png?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
+          "logo": "https://oss.hzjyty.com/upfile/20261210/5d40d7309b2b4965ad83c123dc11106a.png?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
           "rank": 3
         },
         {
@@ -42,7 +42,7 @@
           "w": 6,
           "l": 6,
           "pts": 18,
-          "logo": "https://oss.hzjyty.com/upfile/20260831/8204295fa9284973b1a1b47badfda0c4.jpg?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
+          "logo": "https://oss.hzjyty.com/upfile/20261210/3fd94429a898481ba3a72c81e2837135.png?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
           "rank": 4
         },
         {
@@ -76,10 +76,10 @@
       "teams": [
         {
           "team": "永康队",
-          "w": 9,
+          "w": 10,
           "l": 3,
-          "pts": 21,
-          "logo": "https://oss.hzjyty.com/upfile/20260831/8491ae431c3843b99dc2083c7b27bd35.jpg?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
+          "pts": 23,
+          "logo": "https://oss.hzjyty.com/upfile/20261210/04357e353e6e47fc836677a738e81946.png?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
           "rank": 1
         },
         {
@@ -87,7 +87,7 @@
           "w": 9,
           "l": 3,
           "pts": 21,
-          "logo": "https://oss.hzjyty.com/upfile/20260811/24d22d90fb3741b8bb393114d9afac47.PNG?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
+          "logo": "https://oss.hzjyty.com/upfile/20261210/263d0871433643268c88901888369e5a.png?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
           "rank": 2
         },
         {
@@ -95,15 +95,15 @@
           "w": 9,
           "l": 3,
           "pts": 21,
-          "logo": "https://oss.hzjyty.com/upfile/20260814/2104870258514d9d88cf6015955a535b.png?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
+          "logo": "https://oss.hzjyty.com/upfile/20261210/fadc07116f144a4c9e21a361ddeeae87.png?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
           "rank": 3
         },
         {
           "team": "临海队",
-          "w": 7,
+          "w": 8,
           "l": 5,
-          "pts": 19,
-          "logo": "https://oss.hzjyty.com/upfile/20260815/467155a0df7e4461853ca9b19fef96d6.jpg?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
+          "pts": 21,
+          "logo": "https://oss.hzjyty.com/upfile/20261210/a573639f64e04e9e9e0641dcf53395dc.png?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
           "rank": 4
         },
         {
@@ -136,35 +136,35 @@
       "name": "C组",
       "teams": [
         {
-          "team": "温州队",
-          "w": 9,
-          "l": 3,
-          "pts": 21,
-          "logo": "https://oss.hzjyty.com/upfile/20260818/04f3ceea08f544be919136f120186139.png?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
-          "rank": 1
-        },
-        {
           "team": "宁海队",
           "w": 9,
           "l": 3,
           "pts": 21,
-          "logo": "https://oss.hzjyty.com/upfile/20260831/26e16b1f9fcf431fb84806c431d86a5d.jpg?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
+          "logo": "https://oss.hzjyty.com/upfile/20261210/3f6b515cda474917909fa4c0f0f91e03.png?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
+          "rank": 1
+        },
+        {
+          "team": "温州队",
+          "w": 9,
+          "l": 3,
+          "pts": 21,
+          "logo": "https://oss.hzjyty.com/upfile/20261210/c783f4194baf4874ab2a1aabae0e4903.png?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
           "rank": 2
+        },
+        {
+          "team": "金华队",
+          "w": 8,
+          "l": 5,
+          "pts": 21,
+          "logo": "https://oss.hzjyty.com/upfile/20261210/42ce59f087eb44de86607206df35ad9a.png?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
+          "rank": 3
         },
         {
           "team": "诸暨队",
           "w": 8,
           "l": 4,
           "pts": 20,
-          "logo": "https://oss.hzjyty.com/upfile/20260818/4cf6948422834bf7bf8074bf2004d026.png?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
-          "rank": 3
-        },
-        {
-          "team": "金华队",
-          "w": 8,
-          "l": 4,
-          "pts": 20,
-          "logo": "https://oss.hzjyty.com/upfile/20260831/f9b2c44d06ce4116b6eb505ff6f06f58.jpg?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
+          "logo": "https://oss.hzjyty.com/upfile/20261210/c89eda5c73774ca7b5947f2e9506139f.png?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
           "rank": 4
         },
         {
@@ -199,9 +199,9 @@
         {
           "team": "苍南队",
           "w": 10,
-          "l": 2,
-          "pts": 22,
-          "logo": "https://oss.hzjyty.com/upfile/20260810/424e77bebd794d5f8c79180d93f89684.jpg?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
+          "l": 3,
+          "pts": 23,
+          "logo": "https://oss.hzjyty.com/upfile/20261210/2b887c03c2174041a0fcc55927076436.png?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
           "rank": 1
         },
         {
@@ -209,15 +209,15 @@
           "w": 9,
           "l": 3,
           "pts": 21,
-          "logo": "https://oss.hzjyty.com/upfile/20260818/b1f06f197fdd4e03aaf9beb736a4f0cf.png?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
+          "logo": "https://oss.hzjyty.com/upfile/20261210/cd58b475fc99436d8195b072ece68bf7.png?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
           "rank": 2
         },
         {
           "team": "宁波队",
           "w": 6,
-          "l": 6,
-          "pts": 18,
-          "logo": "https://oss.hzjyty.com/upfile/20260817/6f2f73b7c97d41c7bc026e1ae80208fb.jpg?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
+          "l": 7,
+          "pts": 19,
+          "logo": "https://oss.hzjyty.com/upfile/20261210/37f486f19ab64cf7b49422d4fdae95a0.png?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
           "rank": 3
         },
         {
@@ -225,7 +225,7 @@
           "w": 6,
           "l": 6,
           "pts": 18,
-          "logo": "https://oss.hzjyty.com/upfile/20260831/f0021b0b29ce40d1b5ecba9c14f49738.jpg?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
+          "logo": "https://oss.hzjyty.com/upfile/20261210/2bc015524e1c436f974259fa7274776f.png?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
           "rank": 4
         },
         {
@@ -264,15 +264,15 @@
     },
     {
       "rank": 2,
-      "name": "颜谋植",
-      "team": "温州队",
-      "pts": 282
+      "name": "金子淏",
+      "team": "临海队",
+      "pts": 287
     },
     {
       "rank": 3,
-      "name": "金子淏",
-      "team": "临海队",
-      "pts": 263
+      "name": "颜谋植",
+      "team": "温州队",
+      "pts": 282
     },
     {
       "rank": 4,
@@ -312,9 +312,9 @@
     },
     {
       "rank": 10,
-      "name": "翁豪泽",
-      "team": "普陀队",
-      "pts": 212
+      "name": "陈允龙",
+      "team": "苍南队",
+      "pts": 217
     }
   ],
   "schedule": [
@@ -2174,8 +2174,8 @@
       "home": "苍南队",
       "away": "临海队",
       "group": "D组",
-      "hs": null,
-      "as": null
+      "hs": 73,
+      "as": 95
     },
     {
       "no": 170,
@@ -2185,8 +2185,8 @@
       "home": "杭州队",
       "away": "宁波队",
       "group": "A组",
-      "hs": null,
-      "as": null
+      "hs": 77,
+      "as": 73
     },
     {
       "no": 171,
@@ -2196,8 +2196,8 @@
       "home": "永康队",
       "away": "金华队",
       "group": "B组",
-      "hs": null,
-      "as": null
+      "hs": 74,
+      "as": 59
     },
     {
       "no": 172,
@@ -2207,8 +2207,8 @@
       "home": "富阳队",
       "away": "丽水队",
       "group": "D组",
-      "hs": null,
-      "as": null
+      "hs": 0,
+      "as": 0
     },
     {
       "no": 173,
@@ -2218,8 +2218,8 @@
       "home": "温州队",
       "away": "江山队",
       "group": "C组",
-      "hs": null,
-      "as": null
+      "hs": 0,
+      "as": 0
     },
     {
       "no": 174,
@@ -2229,8 +2229,8 @@
       "home": "瑞安队",
       "away": "诸暨队",
       "group": "B组",
-      "hs": null,
-      "as": null
+      "hs": 0,
+      "as": 0
     },
     {
       "no": 175,
@@ -2240,8 +2240,8 @@
       "home": "台州队",
       "away": "义乌队",
       "group": "A组",
-      "hs": null,
-      "as": null
+      "hs": 0,
+      "as": 0
     },
     {
       "no": 176,
@@ -2251,8 +2251,8 @@
       "home": "宁海队",
       "away": "安吉队",
       "group": "C组",
-      "hs": null,
-      "as": null
+      "hs": 0,
+      "as": 0
     },
     {
       "no": 177,
@@ -2262,8 +2262,8 @@
       "home": "临海队",
       "away": "苍南队",
       "group": "B组",
-      "hs": null,
-      "as": null
+      "hs": 0,
+      "as": 0
     },
     {
       "no": 178,
@@ -2273,8 +2273,8 @@
       "home": "宁波队",
       "away": "杭州队",
       "group": "D组",
-      "hs": null,
-      "as": null
+      "hs": 0,
+      "as": 0
     },
     {
       "no": 179,
@@ -2284,8 +2284,8 @@
       "home": "金华队",
       "away": "永康队",
       "group": "C组",
-      "hs": null,
-      "as": null
+      "hs": 0,
+      "as": 0
     },
     {
       "no": 180,
@@ -2295,8 +2295,8 @@
       "home": "丽水队",
       "away": "富阳队",
       "group": "B组",
-      "hs": null,
-      "as": null
+      "hs": 0,
+      "as": 0
     },
     {
       "no": 181,
@@ -2306,8 +2306,8 @@
       "home": "江山队",
       "away": "温州队",
       "group": "A组",
-      "hs": null,
-      "as": null
+      "hs": 0,
+      "as": 0
     },
     {
       "no": 182,
@@ -2317,8 +2317,8 @@
       "home": "诸暨队",
       "away": "瑞安队",
       "group": "C组",
-      "hs": null,
-      "as": null
+      "hs": 0,
+      "as": 0
     },
     {
       "no": 183,
@@ -2328,8 +2328,8 @@
       "home": "义乌队",
       "away": "台州队",
       "group": "D组",
-      "hs": null,
-      "as": null
+      "hs": 0,
+      "as": 0
     },
     {
       "no": 184,
@@ -2339,11 +2339,139 @@
       "home": "安吉队",
       "away": "宁海队",
       "group": "A组",
-      "hs": null,
-      "as": null
+      "hs": 0,
+      "as": 0
     }
   ],
   "results": [
+    {
+      "date": "12-15",
+      "home": "安吉队",
+      "away": "宁海队",
+      "hs": 0,
+      "as": 0,
+      "group": "A组"
+    },
+    {
+      "date": "12-15",
+      "home": "义乌队",
+      "away": "台州队",
+      "hs": 0,
+      "as": 0,
+      "group": "D组"
+    },
+    {
+      "date": "12-14",
+      "home": "诸暨队",
+      "away": "瑞安队",
+      "hs": 0,
+      "as": 0,
+      "group": "C组"
+    },
+    {
+      "date": "12-14",
+      "home": "江山队",
+      "away": "温州队",
+      "hs": 0,
+      "as": 0,
+      "group": "A组"
+    },
+    {
+      "date": "12-14",
+      "home": "丽水队",
+      "away": "富阳队",
+      "hs": 0,
+      "as": 0,
+      "group": "B组"
+    },
+    {
+      "date": "12-13",
+      "home": "金华队",
+      "away": "永康队",
+      "hs": 0,
+      "as": 0,
+      "group": "C组"
+    },
+    {
+      "date": "12-13",
+      "home": "宁波队",
+      "away": "杭州队",
+      "hs": 0,
+      "as": 0,
+      "group": "D组"
+    },
+    {
+      "date": "12-13",
+      "home": "临海队",
+      "away": "苍南队",
+      "hs": 0,
+      "as": 0,
+      "group": "B组"
+    },
+    {
+      "date": "12-12",
+      "home": "宁海队",
+      "away": "安吉队",
+      "hs": 0,
+      "as": 0,
+      "group": "C组"
+    },
+    {
+      "date": "12-12",
+      "home": "台州队",
+      "away": "义乌队",
+      "hs": 0,
+      "as": 0,
+      "group": "A组"
+    },
+    {
+      "date": "12-11",
+      "home": "瑞安队",
+      "away": "诸暨队",
+      "hs": 0,
+      "as": 0,
+      "group": "B组"
+    },
+    {
+      "date": "12-11",
+      "home": "温州队",
+      "away": "江山队",
+      "hs": 0,
+      "as": 0,
+      "group": "C组"
+    },
+    {
+      "date": "12-11",
+      "home": "富阳队",
+      "away": "丽水队",
+      "hs": 0,
+      "as": 0,
+      "group": "D组"
+    },
+    {
+      "date": "12-10",
+      "home": "永康队",
+      "away": "金华队",
+      "hs": 74,
+      "as": 59,
+      "group": "B组"
+    },
+    {
+      "date": "12-10",
+      "home": "杭州队",
+      "away": "宁波队",
+      "hs": 77,
+      "as": 73,
+      "group": "A组"
+    },
+    {
+      "date": "12-10",
+      "home": "苍南队",
+      "away": "临海队",
+      "hs": 73,
+      "as": 95,
+      "group": "D组"
+    },
     {
       "date": "12-05",
       "home": "衢州队",
