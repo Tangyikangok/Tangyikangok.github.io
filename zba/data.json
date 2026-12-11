@@ -3,7 +3,7 @@
     "title": "浙BA 2026 城市篮球争霸赛",
     "subtitle": "2026 浙江省城市篮球联赛 · 省级争霸赛",
     "season": "第二届",
-    "updatedAt": "2026-12-11 14:30",
+    "updatedAt": "2026-12-11 22:27",
     "source": "浙江省篮协大数据平台（官方接口实时同步）",
     "note": "小组赛 4 组 × 7 队主客场双循环，共 14 轮 168 场；各组前四晋级 16 强",
     "syncMode": "full",
@@ -40,8 +40,8 @@
         {
           "team": "江山队",
           "w": 6,
-          "l": 6,
-          "pts": 18,
+          "l": 7,
+          "pts": 19,
           "logo": "https://oss.hzjyty.com/upfile/20261210/3fd94429a898481ba3a72c81e2837135.png?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
           "rank": 4
         },
@@ -85,16 +85,16 @@
         {
           "team": "瑞安队",
           "w": 9,
-          "l": 3,
-          "pts": 21,
+          "l": 4,
+          "pts": 22,
           "logo": "https://oss.hzjyty.com/upfile/20261210/263d0871433643268c88901888369e5a.png?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
           "rank": 2
         },
         {
           "team": "丽水队",
           "w": 9,
-          "l": 3,
-          "pts": 21,
+          "l": 4,
+          "pts": 22,
           "logo": "https://oss.hzjyty.com/upfile/20261210/fadc07116f144a4c9e21a361ddeeae87.png?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
           "rank": 3
         },
@@ -136,20 +136,28 @@
       "name": "C组",
       "teams": [
         {
+          "team": "温州队",
+          "w": 10,
+          "l": 3,
+          "pts": 23,
+          "logo": "https://oss.hzjyty.com/upfile/20261210/c783f4194baf4874ab2a1aabae0e4903.png?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
+          "rank": 1
+        },
+        {
+          "team": "诸暨队",
+          "w": 9,
+          "l": 4,
+          "pts": 22,
+          "logo": "https://oss.hzjyty.com/upfile/20261210/c89eda5c73774ca7b5947f2e9506139f.png?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
+          "rank": 2
+        },
+        {
           "team": "宁海队",
           "w": 9,
           "l": 3,
           "pts": 21,
           "logo": "https://oss.hzjyty.com/upfile/20261210/3f6b515cda474917909fa4c0f0f91e03.png?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
-          "rank": 1
-        },
-        {
-          "team": "温州队",
-          "w": 9,
-          "l": 3,
-          "pts": 21,
-          "logo": "https://oss.hzjyty.com/upfile/20261210/c783f4194baf4874ab2a1aabae0e4903.png?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
-          "rank": 2
+          "rank": 3
         },
         {
           "team": "金华队",
@@ -157,14 +165,6 @@
           "l": 5,
           "pts": 21,
           "logo": "https://oss.hzjyty.com/upfile/20261210/42ce59f087eb44de86607206df35ad9a.png?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
-          "rank": 3
-        },
-        {
-          "team": "诸暨队",
-          "w": 8,
-          "l": 4,
-          "pts": 20,
-          "logo": "https://oss.hzjyty.com/upfile/20261210/c89eda5c73774ca7b5947f2e9506139f.png?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
           "rank": 4
         },
         {
@@ -206,9 +206,9 @@
         },
         {
           "team": "富阳队",
-          "w": 9,
+          "w": 10,
           "l": 3,
-          "pts": 21,
+          "pts": 23,
           "logo": "https://oss.hzjyty.com/upfile/20261210/cd58b475fc99436d8195b072ece68bf7.png?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
           "rank": 2
         },
@@ -260,43 +260,43 @@
       "rank": 1,
       "name": "倪豪凯",
       "team": "丽水队",
-      "pts": 343
+      "pts": 367
     },
     {
       "rank": 2,
+      "name": "颜谋植",
+      "team": "温州队",
+      "pts": 299
+    },
+    {
+      "rank": 3,
       "name": "金子淏",
       "team": "临海队",
       "pts": 287
     },
     {
-      "rank": 3,
-      "name": "颜谋植",
-      "team": "温州队",
-      "pts": 282
+      "rank": 4,
+      "name": "周煜航",
+      "team": "江山队",
+      "pts": 270
     },
     {
-      "rank": 4,
+      "rank": 5,
       "name": "李聪聪",
       "team": "海宁队",
       "pts": 263
     },
     {
-      "rank": 5,
+      "rank": 6,
       "name": "吕升平",
       "team": "临安队",
       "pts": 255
     },
     {
-      "rank": 6,
+      "rank": 7,
       "name": "练张钦",
       "team": "云和队",
       "pts": 250
-    },
-    {
-      "rank": 7,
-      "name": "周煜航",
-      "team": "江山队",
-      "pts": 245
     },
     {
       "rank": 8,
@@ -2207,8 +2207,8 @@
       "home": "富阳队",
       "away": "丽水队",
       "group": "D组",
-      "hs": null,
-      "as": null
+      "hs": 83,
+      "as": 79
     },
     {
       "no": 173,
@@ -2218,8 +2218,8 @@
       "home": "温州队",
       "away": "江山队",
       "group": "C组",
-      "hs": null,
-      "as": null
+      "hs": 77,
+      "as": 71
     },
     {
       "no": 174,
@@ -2229,8 +2229,8 @@
       "home": "瑞安队",
       "away": "诸暨队",
       "group": "B组",
-      "hs": null,
-      "as": null
+      "hs": 70,
+      "as": 79
     },
     {
       "no": 175,
@@ -2344,6 +2344,30 @@
     }
   ],
   "results": [
+    {
+      "date": "12-11",
+      "home": "瑞安队",
+      "away": "诸暨队",
+      "hs": 70,
+      "as": 79,
+      "group": "B组"
+    },
+    {
+      "date": "12-11",
+      "home": "温州队",
+      "away": "江山队",
+      "hs": 77,
+      "as": 71,
+      "group": "C组"
+    },
+    {
+      "date": "12-11",
+      "home": "富阳队",
+      "away": "丽水队",
+      "hs": 83,
+      "as": 79,
+      "group": "D组"
+    },
     {
       "date": "12-10",
       "home": "永康队",
