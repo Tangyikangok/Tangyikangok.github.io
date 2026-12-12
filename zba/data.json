@@ -3,7 +3,7 @@
     "title": "浙BA 2026 城市篮球争霸赛",
     "subtitle": "2026 浙江省城市篮球联赛 · 省级争霸赛",
     "season": "第二届",
-    "updatedAt": "2026-12-12 14:27",
+    "updatedAt": "2026-12-12 22:27",
     "source": "浙江省篮协大数据平台（官方接口实时同步）",
     "note": "小组赛 4 组 × 7 队主客场双循环，共 14 轮 168 场；各组前四晋级 16 强",
     "syncMode": "full",
@@ -14,26 +14,26 @@
       "name": "A组",
       "teams": [
         {
+          "team": "台州队",
+          "w": 10,
+          "l": 3,
+          "pts": 23,
+          "logo": "https://oss.hzjyty.com/upfile/20261210/14cfc4767bed41559b00b4276da2c12c.png?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
+          "rank": 1
+        },
+        {
           "team": "杭州队",
           "w": 10,
           "l": 3,
           "pts": 23,
           "logo": "https://oss.hzjyty.com/upfile/20261210/d6e95129a0fa445491758e126480f70a.png?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
-          "rank": 1
-        },
-        {
-          "team": "台州队",
-          "w": 9,
-          "l": 3,
-          "pts": 21,
-          "logo": "https://oss.hzjyty.com/upfile/20261210/14cfc4767bed41559b00b4276da2c12c.png?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
           "rank": 2
         },
         {
           "team": "安吉队",
           "w": 7,
-          "l": 5,
-          "pts": 19,
+          "l": 6,
+          "pts": 20,
           "logo": "https://oss.hzjyty.com/upfile/20261210/5d40d7309b2b4965ad83c123dc11106a.png?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
           "rank": 3
         },
@@ -144,19 +144,19 @@
           "rank": 1
         },
         {
+          "team": "宁海队",
+          "w": 10,
+          "l": 3,
+          "pts": 23,
+          "logo": "https://oss.hzjyty.com/upfile/20261210/3f6b515cda474917909fa4c0f0f91e03.png?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
+          "rank": 2
+        },
+        {
           "team": "诸暨队",
           "w": 9,
           "l": 4,
           "pts": 22,
           "logo": "https://oss.hzjyty.com/upfile/20261210/c89eda5c73774ca7b5947f2e9506139f.png?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
-          "rank": 2
-        },
-        {
-          "team": "宁海队",
-          "w": 9,
-          "l": 3,
-          "pts": 21,
-          "logo": "https://oss.hzjyty.com/upfile/20261210/3f6b515cda474917909fa4c0f0f91e03.png?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
           "rank": 3
         },
         {
@@ -223,8 +223,8 @@
         {
           "team": "义乌队",
           "w": 6,
-          "l": 6,
-          "pts": 18,
+          "l": 7,
+          "pts": 19,
           "logo": "https://oss.hzjyty.com/upfile/20261210/2bc015524e1c436f974259fa7274776f.png?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
           "rank": 4
         },
@@ -288,27 +288,27 @@
     },
     {
       "rank": 6,
+      "name": "徐梓凯",
+      "team": "台州队",
+      "pts": 261
+    },
+    {
+      "rank": 7,
       "name": "吕升平",
       "team": "临安队",
       "pts": 255
     },
     {
-      "rank": 7,
+      "rank": 8,
       "name": "练张钦",
       "team": "云和队",
       "pts": 250
     },
     {
-      "rank": 8,
+      "rank": 9,
       "name": "刘卓",
       "team": "安吉队",
-      "pts": 231
-    },
-    {
-      "rank": 9,
-      "name": "徐梓凯",
-      "team": "台州队",
-      "pts": 219
+      "pts": 245
     },
     {
       "rank": 10,
@@ -2240,8 +2240,8 @@
       "home": "台州队",
       "away": "义乌队",
       "group": "A组",
-      "hs": null,
-      "as": null
+      "hs": 86,
+      "as": 68
     },
     {
       "no": 176,
@@ -2251,8 +2251,8 @@
       "home": "宁海队",
       "away": "安吉队",
       "group": "C组",
-      "hs": null,
-      "as": null
+      "hs": 114,
+      "as": 78
     },
     {
       "no": 177,
@@ -2344,6 +2344,22 @@
     }
   ],
   "results": [
+    {
+      "date": "12-12",
+      "home": "宁海队",
+      "away": "安吉队",
+      "hs": 114,
+      "as": 78,
+      "group": "C组"
+    },
+    {
+      "date": "12-12",
+      "home": "台州队",
+      "away": "义乌队",
+      "hs": 86,
+      "as": 68,
+      "group": "A组"
+    },
     {
       "date": "12-11",
       "home": "瑞安队",
