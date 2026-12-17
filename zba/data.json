@@ -3,7 +3,7 @@
     "title": "浙BA 2026 城市篮球争霸赛",
     "subtitle": "2026 浙江省城市篮球联赛 · 省级争霸赛",
     "season": "第二届",
-    "updatedAt": "2026-12-17 15:03",
+    "updatedAt": "2026-12-17 22:27",
     "source": "浙江省篮协大数据平台（官方接口实时同步）",
     "note": "小组赛 4 组 × 7 队主客场双循环，共 14 轮 168 场；各组前四晋级 16 强",
     "syncMode": "full",
@@ -85,8 +85,8 @@
         {
           "team": "瑞安队",
           "w": 10,
-          "l": 4,
-          "pts": 24,
+          "l": 5,
+          "pts": 25,
           "logo": "https://oss.hzjyty.com/upfile/20261210/263d0871433643268c88901888369e5a.png?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
           "rank": 2
         },
@@ -144,12 +144,20 @@
           "rank": 1
         },
         {
+          "team": "诸暨队",
+          "w": 10,
+          "l": 5,
+          "pts": 25,
+          "logo": "https://oss.hzjyty.com/upfile/20261210/c89eda5c73774ca7b5947f2e9506139f.png?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
+          "rank": 2
+        },
+        {
           "team": "宁海队",
           "w": 10,
           "l": 4,
           "pts": 24,
           "logo": "https://oss.hzjyty.com/upfile/20261215/60d198f6db3c47a497c2bef04cf920ab.png?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
-          "rank": 2
+          "rank": 3
         },
         {
           "team": "金华队",
@@ -157,14 +165,6 @@
           "l": 6,
           "pts": 24,
           "logo": "https://oss.hzjyty.com/upfile/20261210/42ce59f087eb44de86607206df35ad9a.png?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
-          "rank": 3
-        },
-        {
-          "team": "诸暨队",
-          "w": 9,
-          "l": 5,
-          "pts": 23,
-          "logo": "https://oss.hzjyty.com/upfile/20261210/c89eda5c73774ca7b5947f2e9506139f.png?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
           "rank": 4
         },
         {
@@ -300,21 +300,21 @@
     },
     {
       "rank": 8,
+      "name": "蒋官洋",
+      "team": "诸暨队",
+      "pts": 256
+    },
+    {
+      "rank": 9,
       "name": "吕升平",
       "team": "临安队",
       "pts": 255
     },
     {
-      "rank": 9,
+      "rank": 10,
       "name": "陈允龙",
       "team": "苍南队",
       "pts": 252
-    },
-    {
-      "rank": 10,
-      "name": "练张钦",
-      "team": "云和队",
-      "pts": 250
     }
   ],
   "schedule": [
@@ -2383,8 +2383,8 @@
       "home": "瑞安队",
       "away": "诸暨队",
       "group": "B组",
-      "hs": null,
-      "as": null
+      "hs": 76,
+      "as": 86
     },
     {
       "no": 189,
@@ -2410,6 +2410,14 @@
     }
   ],
   "results": [
+    {
+      "date": "12-17",
+      "home": "瑞安队",
+      "away": "诸暨队",
+      "hs": 76,
+      "as": 86,
+      "group": "B组"
+    },
     {
       "date": "12-16",
       "home": "杭州队",
