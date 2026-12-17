@@ -325,6 +325,11 @@ tbody tr.q:hover { background:rgba(34,197,94,.1); }
   font-style:normal; font-size:.55rem; font-weight:800; letter-spacing:.04em;
   border-radius:5px; padding:0 5px; flex:none; margin-left:2px;
 }
+.ko-t.tbd .nm { color:#7d8798; font-weight:600; letter-spacing:.08em; }
+.ko-t i.src {
+  font-weight:700; letter-spacing:.02em; color:#8892a4;
+  border:1px dashed rgba(255,255,255,.16); background:rgba(255,255,255,.03);
+}
 .ko-logo { width:18px; height:18px; border-radius:50%; object-fit:cover; flex:none; background:rgba(255,255,255,.08); }
 .ko-lg { text-align:center; font-size:.74rem; color:#7d8798; font-variant-numeric:tabular-nums; }
 .ko-lg .w { color:#e0e0e0; font-weight:800; }
@@ -574,8 +579,14 @@ footer { text-align:center; font-size:.75rem; color:#8892a4; padding:34px 0 8px;
 
   <div class="card">
     <div class="section-title" style="margin:0 0 16px"><span>16强对阵图</span></div>
-    <div class="ko-note" id="koNote">8 组对决 · 主客场两回合 · 两回合合计得分高者晋级 8 强</div>
+    <div class="ko-note" id="koNote">E/F 左半区 · G/H 右半区 · 三局两胜，先赢两场者晋级 8 强</div>
     <div class="ko-bracket" id="koBox"></div>
+  </div>
+
+  <div class="card">
+    <div class="section-title" style="margin:0 0 16px"><span>8强对阵图</span></div>
+    <div class="ko-note" id="ko8Note">E/F 左半区 · G/H 右半区 · 三局两胜，先赢两场者晋级 4 强</div>
+    <div class="ko-bracket" id="ko8Box"></div>
   </div>
 
   <div class="grid2">
@@ -761,6 +772,7 @@ function render() {
   renderTabs();
   renderGroup();
   renderKo();
+  renderKo8();
   renderResults();
   renderUpcoming();
   renderSchedule();
@@ -976,14 +988,20 @@ function teamGroup(name) {
   return null;
 }
 
-// 场次标签：跨组比赛属淘汰赛，不能再标主队所在小组
+// 场次标签：跨组比赛属淘汰赛，按分区判断处于哪一轮
 function matchTag(m) {
   const h = teamGroup(m.home), a = teamGroup(m.away);
-  if (h && a && h.group !== a.group) return '16强';
+  if (h && a && h.group !== a.group) {
+    const sa = KO_SEED[m.home], sb = KO_SEED[m.away];
+    if (!sa || !sb) return '16强';
+    if (sa[0] === sb[0]) return isKo16Pair(m.home, m.away) ? '16强' : '8强';
+    const leftHalf = q => q === 'E' || q === 'F';
+    return leftHalf(sa[0]) === leftHalf(sb[0]) ? '4强' : '决赛';
+  }
   return m.group || '';
 }
 
-// ===== 16 强分区：官方对阵图为 E/F 左半区、G/H 右半区，组内 1v4、2v3 =====
+// ===== 淘汰赛分区：官方对阵图为 E/F 左半区、G/H 右半区，16 强区内 1v4、2v3 =====
 const KO_SEED = {
   '台州队': 'E1', '宁海队': 'E2', '安吉队': 'E3', '义乌队': 'E4',
   '温州队': 'F1', '瑞安队': 'F2', '诸暨队': 'F3', '江山队': 'F4',
@@ -993,20 +1011,71 @@ const KO_SEED = {
 const KO_Q = { E: '#00d4ff', F: '#a855f7', G: '#22c55e', H: '#f59e0b' };
 const KO_ORDER = ['E', 'F', 'G', 'H'];
 
-// 把跨组比赛按「同一对球队」聚合成两回合对决，按首回合时间排序
-function koPairs() {
-  const cross = (appData.schedule || []).filter(m => {
+// 16 强官方对阵：同分区，种子相加为 5（即 1v4 / 2v3）
+function isKo16Pair(a, b) {
+  const sa = KO_SEED[a], sb = KO_SEED[b];
+  if (!sa || !sb || sa[0] !== sb[0]) return false;
+  return (+sa.slice(1)) + (+sb.slice(1)) === 5;
+}
+
+function koKey(a, b) { return [a, b].sort().join('|'); }
+
+// 第一轮出现跨组对阵的轮次 = 淘汰赛起点；此前的轮次都是小组赛
+function koStartRound() {
+  let start = Infinity;
+  (appData.schedule || []).forEach(m => {
     const h = teamGroup(m.home), a = teamGroup(m.away);
-    return h && a && h.group !== a.group;
+    if (h && a && h.group !== a.group) {
+      const r = roundNum(m.round);
+      if (r && r < start) start = r;
+    }
   });
+  return start;
+}
+
+// 淘汰赛场次按「同一对球队」归并，每对内部按开赛时间排序（小组赛的两回合不算）
+function koLegsMap() {
   const map = new Map();
-  cross.forEach(m => {
-    const key = [m.home, m.away].sort().join('|');
-    if (!map.has(key)) map.set(key, { key, legs: [] });
-    map.get(key).legs.push(m);
+  const minR = koStartRound();
+  (appData.schedule || []).forEach(m => {
+    if (!m.home || !m.away) return;
+    if (roundNum(m.round) < minR) return;
+    const k = koKey(m.home, m.away);
+    if (!map.has(k)) map.set(k, []);
+    map.get(k).push(m);
   });
-  const pairs = [...map.values()];
-  pairs.forEach(p => p.legs.sort((x, y) => parseMatch(x) - parseMatch(y)));
+  const out = {};
+  map.forEach((legs, k) => {
+    legs.sort((x, y) => parseMatch(x) - parseMatch(y));
+    out[k] = legs;
+  });
+  return out;
+}
+
+// 三局两胜：按场次算胜场，先拿到 2 胜者晋级
+function seriesResult(t1, t2, legs) {
+  let s1 = 0, s2 = 0, played = 0;
+  (legs || []).forEach(m => {
+    if (m.hs == null || m.as == null) return;
+    played++;
+    const a = m.home === t1 ? m.hs : m.as;
+    const b = m.home === t1 ? m.as : m.hs;
+    if (a > b) s1++; else if (b > a) s2++;
+  });
+  const winner = s1 >= 2 ? t1
+    : (s2 >= 2 ? t2
+    : (played >= 3 && s1 !== s2 ? (s1 > s2 ? t1 : t2) : ''));
+  return { s1, s2, played, winner, finished: !!winner };
+}
+
+// 16 强 8 组对决（只取官方 16 强对阵，避免把后面的 8 强场次混进来）
+function koPairs() {
+  const lm = koLegsMap();
+  const pairs = [];
+  Object.keys(lm).forEach(k => {
+    const names = k.split('|');
+    if (isKo16Pair(names[0], names[1])) pairs.push({ key: k, legs: lm[k] });
+  });
   pairs.sort((a, b) => parseMatch(a.legs[0]) - parseMatch(b.legs[0]));
   return pairs;
 }
@@ -1018,17 +1087,8 @@ function koSeedOf(team, pairIdx, pos) {
   return q + ((pairIdx % 2) ? (pos ? 3 : 2) : (pos ? 4 : 1));
 }
 
-function renderKo() {
-  const box = $('koBox'), note = $('koNote');
-  if (!box || !note) return;
-
+function ko16Items() {
   const pairs = koPairs();
-  if (!pairs.length) {
-    note.textContent = '16 强对阵将在小组赛全部结束后自动生成';
-    box.innerHTML = '<p class="empty">暂无对阵数据</p>';
-    return;
-  }
-
   const items = pairs.map((p, i) => {
     let first = { t: p.legs[0].home, k: koSeedOf(p.legs[0].home, i, 0) };
     let second = { t: p.legs[0].away, k: koSeedOf(p.legs[0].away, i, 1) };
@@ -1036,85 +1096,141 @@ function renderKo() {
     if (second.k[0] === first.k[0] && (+second.k.slice(1)) < (+first.k.slice(1))) {
       const tmp = first; first = second; second = tmp;
     }
-
-    // 三局两胜：按场次算胜场，先拿到 2 胜者晋级
-    let s1 = 0, s2 = 0, played = 0;
-    p.legs.forEach(m => {
-      if (m.hs == null || m.as == null) return;
-      played++;
-      const a = m.home === first.t ? m.hs : m.as;
-      const b = m.home === first.t ? m.as : m.hs;
-      if (a > b) s1++; else if (b > a) s2++;
-    });
-
-    const winner = s1 >= 2 ? first.t
-      : (s2 >= 2 ? second.t
-      : (played >= 3 && s1 !== s2 ? (s1 > s2 ? first.t : second.t) : ''));
-    const finished = !!winner;
-
-    const when = `${p.legs[0].date} ${p.legs[0].time}` +
-      (p.legs[1] ? ` / ${p.legs[1].date} ${p.legs[1].time}` : '');
-
+    const r = seriesResult(first.t, second.t, p.legs);
     return {
       legs: p.legs, t1: first.t, t2: second.t, k1: first.k, k2: second.k,
-      s1, s2, played, finished, winner, when
+      src1: '', src2: '',
+      s1: r.s1, s2: r.s2, played: r.played, finished: r.finished, winner: r.winner,
+      when: p.legs.map(m => m.date).join(' / '),
+      q: first.k[0]
     };
   });
-
-  // 按 E → F → G → H、区内 1 → 4 排序；左半区 E/F，右半区 G/H
+  // 按 E → F → G → H、区内 1 → 4 排序
   items.sort((a, b) => {
-    const qi = KO_ORDER.indexOf(a.k1[0]) - KO_ORDER.indexOf(b.k1[0]);
+    const qi = KO_ORDER.indexOf(a.q) - KO_ORDER.indexOf(b.q);
     return qi || ((+a.k1.slice(1)) - (+b.k1.slice(1)));
   });
+  return items;
+}
 
-  const card = it => {
-    const color = KO_Q[it.k1[0]] || '#00d4ff';
-    const legCell = (team, idx) => {
-      const m = it.legs[idx];
-      if (!m || m.hs == null || m.as == null) return '<span class="ko-lg">—</span>';
-      const me = m.home === team ? m.hs : m.as;
-      const op = m.home === team ? m.as : m.hs;
-      return me > op
-        ? `<span class="ko-lg"><b class="w">${me}:${op}</b></span>`
-        : `<span class="ko-lg">${me}:${op}</span>`;
+// 8 强：同区两支 16 强胜者交手（E1/E4 胜者 vs E2/E3 胜者，其余分区同理）
+function ko8Items() {
+  const s16 = ko16Items();
+  const lm = koLegsMap();
+
+  // 官方若已排出 8 强场次（同分区、且不是 16 强对阵），以官方为准
+  const official = {};
+  Object.keys(lm).forEach(k => {
+    const names = k.split('|');
+    const sa = KO_SEED[names[0]], sb = KO_SEED[names[1]];
+    if (!sa || !sb || sa[0] !== sb[0] || isKo16Pair(names[0], names[1])) return;
+    official[sa[0]] = { names, legs: lm[k] };
+  });
+
+  return KO_ORDER.map(q => {
+    const q16 = s16.filter(x => x.q === q);
+    const slot = pair => {
+      if (!pair) return { t: null, k: '', src: '' };
+      if (pair.winner) return {
+        t: pair.winner, src: '',
+        k: pair.winner === pair.t1 ? pair.k1 : pair.k2
+      };
+      return { t: null, k: '', src: `${pair.k1}/${pair.k2}` };
     };
-    const row = (team, k, sum) => `
+    const a = slot(q16[0]), b = slot(q16[1]);
+
+    let t1 = a.t, t2 = b.t, k1 = a.k, k2 = b.k, src1 = a.src, src2 = b.src, legs = [];
+
+    if (official[q]) {
+      // 官方赛程已出：直接用官方对阵（按种子排上下）
+      let x = official[q].names[0], y = official[q].names[1];
+      if ((+KO_SEED[y].slice(1)) < (+KO_SEED[x].slice(1))) { const t = x; x = y; y = t; }
+      t1 = x; t2 = y; k1 = KO_SEED[x]; k2 = KO_SEED[y]; src1 = ''; src2 = '';
+      legs = official[q].legs;
+    } else if (a.t && b.t) {
+      legs = lm[koKey(a.t, b.t)] || [];
+    }
+
+    const r = (t1 && t2)
+      ? seriesResult(t1, t2, legs)
+      : { s1: 0, s2: 0, played: 0, winner: '', finished: false };
+
+    return {
+      q, legs, t1, t2, k1, k2, src1, src2,
+      s1: r.s1, s2: r.s2, played: r.played, finished: r.finished, winner: r.winner,
+      when: legs.map(m => m.date).join(' / ')
+    };
+  });
+}
+
+// 对阵卡（16 强 / 8 强共用）
+function koCard(it, target, q) {
+  const color = KO_Q[q] || '#00d4ff';
+  const legCell = (team, idx) => {
+    const m = it.legs[idx];
+    if (!team || !m || m.hs == null || m.as == null) return '<span class="ko-lg">—</span>';
+    const me = m.home === team ? m.hs : m.as;
+    const op = m.home === team ? m.as : m.hs;
+    return me > op
+      ? `<span class="ko-lg"><b class="w">${me}:${op}</b></span>`
+      : `<span class="ko-lg">${me}:${op}</span>`;
+  };
+  const row = (team, k, src, sum) => {
+    if (!team) {
+      return `
+      <div class="ko-line tbd">
+        <span class="ko-t tbd"><span class="nm">待定</span>` +
+        (src ? `<i class="src">${esc(src)} 胜者</i>` : '') + `</span>
+        ${legCell(null, 0)}${legCell(null, 1)}${legCell(null, 2)}
+        <span class="ko-sum muted">—</span>
+      </div>`;
+    }
+    return `
       <div class="ko-line${it.winner === team ? ' win' : ''}">
         <span class="ko-t">${logoImg(team, 'ko-logo')}<span class="nm">${esc(team)}</span>` +
-          `<i style="color:${color};border:1px solid ${color}44;background:${color}14">${esc(k)}</i></span>
+        `<i style="color:${color};border:1px solid ${color}44;background:${color}14">${esc(k)}</i></span>
         ${legCell(team, 0)}${legCell(team, 1)}${legCell(team, 2)}
         <span class="ko-sum${it.played ? '' : ' muted'}">${it.played ? sum : '—'}</span>
       </div>`;
-    const foot = it.winner
-      ? `<span class="up-tag">${esc(it.winner)} 晋级 8 强</span><span>大比分 ${it.s1} : ${it.s2}</span>`
-      : (it.played
-          ? `<span class="lk">${it.s1} : ${it.s2}</span><span>第 ${it.played + 1} 场待打</span>`
-          : '<span>未开赛</span>');
-
-    return `
-      <div class="ko-card${it.finished ? ' done' : ''}">
-        <div class="ko-h">
-          <span class="ko-id" style="--qc:${color}">${it.k1[0]}</span>
-          <span class="ko-time">${esc(it.when)}</span>
-        </div>
-        <div class="ko-cols"><span>队伍</span><span>第1场</span><span>第2场</span><span>第3场</span><span>大比分</span></div>
-        ${row(it.t1, it.k1, it.s1)}
-        ${row(it.t2, it.k2, it.s2)}
-        <div class="ko-foot">${foot}</div>
-      </div>`;
   };
 
-  const mid = `<div class="ko-mid">
-      <div class="ko-cup" id="koCup">
+  let foot;
+  if (it.winner) {
+    foot = `<span class="up-tag">${esc(it.winner)} 晋级 ${target}</span><span>大比分 ${it.s1} : ${it.s2}</span>`;
+  } else if (it.played) {
+    foot = `<span class="lk">${it.s1} : ${it.s2}</span><span>第 ${it.played + 1} 场待打</span>`;
+  } else if (!it.t1 || !it.t2) {
+    foot = '<span>等待 16 强结果</span>';
+  } else {
+    foot = '<span>未开赛</span>';
+  }
+
+  return `
+      <div class="ko-card${it.finished ? ' done' : ''}">
+        <div class="ko-h">
+          <span class="ko-id" style="--qc:${color}">${q}</span>
+          <span class="ko-time">${esc(it.when || '赛程待定')}</span>
+        </div>
+        <div class="ko-cols"><span>队伍</span><span>第1场</span><span>第2场</span><span>第3场</span><span>大比分</span></div>
+        ${row(it.t1, it.k1, it.src1, it.s1)}
+        ${row(it.t2, it.k2, it.src2, it.s2)}
+        <div class="ko-foot">${foot}</div>
+      </div>`;
+}
+
+// 中间总冠军奖杯
+function koMid(cupId, gradId) {
+  return `<div class="ko-mid">
+      <div class="ko-cup" id="${cupId}">
         <svg viewBox="0 0 72 84" aria-hidden="true">
           <defs>
-            <linearGradient id="koCupG" x1="0" y1="0" x2="0" y2="1">
+            <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0" stop-color="#fde68a"/>
               <stop offset=".55" stop-color="#f59e0b"/>
               <stop offset="1" stop-color="#b45309"/>
             </linearGradient>
           </defs>
-          <path d="M20 8h32v16a16 16 0 0 1-32 0z" fill="url(#koCupG)"/>
+          <path d="M20 8h32v16a16 16 0 0 1-32 0z" fill="url(#${gradId})"/>
           <path d="M20 13h-7a10 10 0 0 0 10 11M52 13h7a10 10 0 0 1-10 11" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
           <rect x="33" y="38" width="6" height="16" rx="2" fill="#b45309"/>
           <rect x="24" y="54" width="24" height="7" rx="3" fill="#b45309"/>
@@ -1124,13 +1240,26 @@ function renderKo() {
         <span class="ko-cup-sub">冠军待定</span>
       </div>
     </div>`;
+}
 
-  const left = items.filter(x => x.k1[0] === 'E' || x.k1[0] === 'F');
-  const right = items.filter(x => x.k1[0] === 'G' || x.k1[0] === 'H');
+function renderKo() {
+  const box = $('koBox'), note = $('koNote');
+  if (!box || !note) return;
+
+  const items = ko16Items();
+  if (!items.length) {
+    note.textContent = '16 强对阵将在小组赛全部结束后自动生成';
+    box.innerHTML = '<p class="empty">暂无对阵数据</p>';
+    return;
+  }
+
+  const left = items.filter(x => x.q === 'E' || x.q === 'F');
+  const right = items.filter(x => x.q === 'G' || x.q === 'H');
 
   box.innerHTML =
-    `<div class="ko-side left">${left.map(card).join('')}</div>` + mid +
-    `<div class="ko-side right">${right.map(card).join('')}</div>` +
+    `<div class="ko-side left">${left.map(it => koCard(it, '8 强', it.q)).join('')}</div>` +
+    koMid('koCup', 'koCupG') +
+    `<div class="ko-side right">${right.map(it => koCard(it, '8 强', it.q)).join('')}</div>` +
     '<svg class="ko-lines" id="koLines"></svg>';
 
   const advanced = items.filter(x => x.winner).length;
@@ -1140,11 +1269,38 @@ function renderKo() {
   requestAnimationFrame(() => { drawKoLines(); setTimeout(drawKoLines, 260); });
 }
 
-// 按实际渲染位置画对阵连线（两场汇合 → 两个分区汇合 → 指向冠军）
-function drawKoLines() {
-  const wrap = $('koBox'), svg = $('koLines');
+function renderKo8() {
+  const box = $('ko8Box'), note = $('ko8Note');
+  if (!box || !note) return;
+
+  if (!ko16Items().length) {
+    note.textContent = '8 强对阵将在 16 强结束后自动生成';
+    box.innerHTML = '<p class="empty">暂无对阵数据</p>';
+    return;
+  }
+
+  const items = ko8Items();
+  const left = items.filter(x => x.q === 'E' || x.q === 'F');
+  const right = items.filter(x => x.q === 'G' || x.q === 'H');
+
+  box.innerHTML =
+    `<div class="ko-side left">${left.map(it => koCard(it, '4 强', it.q)).join('')}</div>` +
+    koMid('ko8Cup', 'ko8CupG') +
+    `<div class="ko-side right">${right.map(it => koCard(it, '4 强', it.q)).join('')}</div>` +
+    '<svg class="ko-lines" id="ko8Lines"></svg>';
+
+  const adv = items.filter(x => x.winner).length;
+  note.innerHTML = 'E/F 左半区 · G/H 右半区 · 三局两胜，先赢两场者晋级 4 强' +
+    (adv ? `（已晋级 <b>${adv}</b> 席）` : '');
+
+  requestAnimationFrame(() => { drawKo8Lines(); setTimeout(drawKo8Lines, 260); });
+}
+
+// 按实际渲染位置画对阵连线：同侧卡片逐级两两汇合，最后水平指向奖杯
+function drawBracket(wrapId, lineId, cupSel) {
+  const wrap = $(wrapId), svg = $(lineId);
   if (!wrap || !svg) return;
-  const cup = document.querySelector('#koCup svg');
+  const cup = document.querySelector(cupSel);
   if (!cup || window.innerWidth < 901) { svg.innerHTML = ''; return; }
 
   const wr = wrap.getBoundingClientRect();
@@ -1155,21 +1311,27 @@ function drawKoLines() {
 
   const build = (col, dir) => {
     if (!col) return;
-    const rs = [...col.querySelectorAll('.ko-card')].map(c => {
+    let nodes = [...col.querySelectorAll('.ko-card')].map(c => {
       const r = c.getBoundingClientRect();
       return { x: (dir > 0 ? r.right : r.left) - wr.left, y: r.top + r.height / 2 - wr.top };
     });
-    if (rs.length < 4) return;
-    const x1 = rs[0].x + dir * 20, x2 = rs[0].x + dir * 40;
-    const join = (a, b, x) => {
-      d.push(`M${a.x} ${a.y}H${x}`, `M${b.x} ${b.y}H${x}`, `M${x} ${a.y}V${b.y}`);
-      return { x, y: (a.y + b.y) / 2 };
-    };
-    const j1 = join(rs[0], rs[1], x1);
-    const j2 = join(rs[2], rs[3], x1);
-    const j3 = join(j1, j2, x2);
+    if (nodes.length < 2) return;
+    const base = nodes[0].x;
+    let lv = 0;
+    while (nodes.length > 1) {
+      const x = base + dir * (20 + 20 * lv);
+      const next = [];
+      for (let i = 0; i < nodes.length; i += 2) {
+        const a = nodes[i], b = nodes[i + 1];
+        if (!b) { next.push(a); continue; }
+        d.push(`M${a.x} ${a.y}H${x}`, `M${b.x} ${b.y}H${x}`, `M${x} ${a.y}V${b.y}`);
+        next.push({ x, y: (a.y + b.y) / 2 });
+      }
+      nodes = next; lv++;
+    }
+    const last = nodes[0];
     const tx = (dir > 0 ? cr.left : cr.right) - wr.left - dir * 8;
-    d.push(`M${j3.x} ${j3.y}V${cy}H${tx}`);
+    d.push(`M${last.x} ${last.y}V${cy}H${tx}`);
   };
 
   build(wrap.querySelector('.ko-side.left'), 1);
@@ -1184,10 +1346,13 @@ function drawKoLines() {
     `<path d="${path}" fill="none" stroke="rgba(120,220,255,.38)" stroke-width="1.3" stroke-linecap="round"/>`;
 }
 
+function drawKoLines() { drawBracket('koBox', 'koLines', '#koCup svg'); }
+function drawKo8Lines() { drawBracket('ko8Box', 'ko8Lines', '#ko8Cup svg'); }
+
 let koResizeTimer = 0;
 window.addEventListener('resize', () => {
   clearTimeout(koResizeTimer);
-  koResizeTimer = setTimeout(drawKoLines, 160);
+  koResizeTimer = setTimeout(() => { drawKoLines(); drawKo8Lines(); }, 160);
 });
 
 function roundNum(r) {
