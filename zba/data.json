@@ -3,7 +3,7 @@
     "title": "浙BA 2026 城市篮球争霸赛",
     "subtitle": "2026 浙江省城市篮球联赛 · 省级争霸赛",
     "season": "第二届",
-    "updatedAt": "2026-12-21 15:05",
+    "updatedAt": "2026-12-21 22:27",
     "source": "浙江省篮协大数据平台（官方接口实时同步）",
     "note": "小组赛 4 组 × 7 队主客场双循环，共 14 轮 168 场；各组前四晋级 16 强",
     "syncMode": "full",
@@ -198,9 +198,9 @@
       "teams": [
         {
           "team": "苍南队",
-          "w": 12,
+          "w": 13,
           "l": 3,
-          "pts": 27,
+          "pts": 29,
           "logo": "https://oss.hzjyty.com/upfile/20261210/2b887c03c2174041a0fcc55927076436.png?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
           "rank": 1
         },
@@ -215,8 +215,8 @@
         {
           "team": "宁波队",
           "w": 8,
-          "l": 7,
-          "pts": 23,
+          "l": 8,
+          "pts": 24,
           "logo": "https://oss.hzjyty.com/upfile/20261211/9ef69984bbc4497aa312e4007da1d0b2.png?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
           "rank": 3
         },
@@ -294,27 +294,27 @@
     },
     {
       "rank": 7,
+      "name": "陈允龙",
+      "team": "苍南队",
+      "pts": 275
+    },
+    {
+      "rank": 8,
       "name": "李聪聪",
       "team": "海宁队",
       "pts": 263
     },
     {
-      "rank": 8,
+      "rank": 9,
       "name": "蒋官洋",
       "team": "诸暨队",
       "pts": 256
     },
     {
-      "rank": 9,
+      "rank": 10,
       "name": "吕升平",
       "team": "临安队",
       "pts": 255
-    },
-    {
-      "rank": 10,
-      "name": "孔宣亢",
-      "team": "宁海队",
-      "pts": 252
     }
   ],
   "schedule": [
@@ -2416,8 +2416,8 @@
       "home": "苍南队",
       "away": "宁波队",
       "group": "D组",
-      "hs": null,
-      "as": null
+      "hs": 84,
+      "as": 72
     },
     {
       "no": 192,
@@ -2498,6 +2498,14 @@
     }
   ],
   "results": [
+    {
+      "date": "12-21",
+      "home": "苍南队",
+      "away": "宁波队",
+      "hs": 84,
+      "as": 72,
+      "group": "D组"
+    },
     {
       "date": "12-18",
       "home": "宁海队",
