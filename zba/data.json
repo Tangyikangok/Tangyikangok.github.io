@@ -3,7 +3,7 @@
     "title": "浙BA 2026 城市篮球争霸赛",
     "subtitle": "2026 浙江省城市篮球联赛 · 省级争霸赛",
     "season": "第二届",
-    "updatedAt": "2026-12-22 15:27",
+    "updatedAt": "2026-12-22 22:27",
     "source": "浙江省篮协大数据平台（官方接口实时同步）",
     "note": "小组赛 4 组 × 7 队主客场双循环，共 14 轮 168 场；各组前四晋级 16 强",
     "syncMode": "full",
@@ -77,8 +77,8 @@
         {
           "team": "永康队",
           "w": 11,
-          "l": 4,
-          "pts": 26,
+          "l": 5,
+          "pts": 27,
           "logo": "https://oss.hzjyty.com/upfile/20261210/04357e353e6e47fc836677a738e81946.png?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
           "rank": 1
         },
@@ -206,9 +206,9 @@
         },
         {
           "team": "富阳队",
-          "w": 11,
+          "w": 12,
           "l": 3,
-          "pts": 25,
+          "pts": 27,
           "logo": "https://oss.hzjyty.com/upfile/20261210/cd58b475fc99436d8195b072ece68bf7.png?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
           "rank": 2
         },
@@ -2427,8 +2427,8 @@
       "home": "永康队",
       "away": "富阳队",
       "group": "B组",
-      "hs": null,
-      "as": null
+      "hs": 82,
+      "as": 88
     },
     {
       "no": 193,
@@ -2498,6 +2498,14 @@
     }
   ],
   "results": [
+    {
+      "date": "12-22",
+      "home": "永康队",
+      "away": "富阳队",
+      "hs": 82,
+      "as": 88,
+      "group": "B组"
+    },
     {
       "date": "12-21",
       "home": "苍南队",
