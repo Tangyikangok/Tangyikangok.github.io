@@ -3,7 +3,7 @@
     "title": "浙BA 2026 城市篮球争霸赛",
     "subtitle": "2026 浙江省城市篮球联赛 · 省级争霸赛",
     "season": "第二届",
-    "updatedAt": "2026-12-23 15:03",
+    "updatedAt": "2026-12-23 22:27",
     "source": "浙江省篮协大数据平台（官方接口实时同步）",
     "note": "小组赛 4 组 × 7 队主客场双循环，共 14 轮 168 场；各组前四晋级 16 强",
     "syncMode": "full",
@@ -15,9 +15,9 @@
       "teams": [
         {
           "team": "台州队",
-          "w": 11,
+          "w": 12,
           "l": 4,
-          "pts": 26,
+          "pts": 28,
           "logo": "https://oss.hzjyty.com/upfile/20261210/14cfc4767bed41559b00b4276da2c12c.png?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
           "rank": 1
         },
@@ -136,26 +136,26 @@
       "name": "C组",
       "teams": [
         {
-          "team": "宁海队",
-          "w": 11,
-          "l": 4,
-          "pts": 26,
-          "logo": "https://oss.hzjyty.com/upfile/20261215/60d198f6db3c47a497c2bef04cf920ab.png?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
+          "team": "温州队",
+          "w": 12,
+          "l": 3,
+          "pts": 27,
+          "logo": "https://oss.hzjyty.com/upfile/20261210/c783f4194baf4874ab2a1aabae0e4903.png?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
           "rank": 1
         },
         {
-          "team": "温州队",
+          "team": "宁海队",
           "w": 11,
-          "l": 3,
-          "pts": 25,
-          "logo": "https://oss.hzjyty.com/upfile/20261210/c783f4194baf4874ab2a1aabae0e4903.png?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
+          "l": 5,
+          "pts": 27,
+          "logo": "https://oss.hzjyty.com/upfile/20261215/60d198f6db3c47a497c2bef04cf920ab.png?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
           "rank": 2
         },
         {
           "team": "诸暨队",
           "w": 10,
-          "l": 5,
-          "pts": 25,
+          "l": 6,
+          "pts": 26,
           "logo": "https://oss.hzjyty.com/upfile/20261210/c89eda5c73774ca7b5947f2e9506139f.png?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
           "rank": 3
         },
@@ -264,33 +264,33 @@
     },
     {
       "rank": 2,
+      "name": "颜谋植",
+      "team": "温州队",
+      "pts": 356
+    },
+    {
+      "rank": 3,
       "name": "刘卓",
       "team": "安吉队",
       "pts": 328
     },
     {
-      "rank": 3,
+      "rank": 4,
       "name": "金子淏",
       "team": "临海队",
       "pts": 327
     },
     {
-      "rank": 4,
-      "name": "颜谋植",
-      "team": "温州队",
-      "pts": 319
-    },
-    {
       "rank": 5,
-      "name": "周煜航",
-      "team": "江山队",
-      "pts": 288
+      "name": "徐梓凯",
+      "team": "台州队",
+      "pts": 300
     },
     {
       "rank": 6,
-      "name": "徐梓凯",
-      "team": "台州队",
-      "pts": 285
+      "name": "周煜航",
+      "team": "江山队",
+      "pts": 288
     },
     {
       "rank": 7,
@@ -300,21 +300,21 @@
     },
     {
       "rank": 8,
-      "name": "李聪聪",
-      "team": "海宁队",
-      "pts": 263
+      "name": "蒋官洋",
+      "team": "诸暨队",
+      "pts": 274
     },
     {
       "rank": 9,
-      "name": "蒋官洋",
-      "team": "诸暨队",
-      "pts": 256
+      "name": "孔宣亢",
+      "team": "宁海队",
+      "pts": 265
     },
     {
       "rank": 10,
-      "name": "吕升平",
-      "team": "临安队",
-      "pts": 255
+      "name": "李聪聪",
+      "team": "海宁队",
+      "pts": 263
     }
   ],
   "schedule": [
@@ -2438,8 +2438,8 @@
       "home": "温州队",
       "away": "诸暨队",
       "group": "C组",
-      "hs": null,
-      "as": null
+      "hs": 81,
+      "as": 72
     },
     {
       "no": 194,
@@ -2449,8 +2449,8 @@
       "home": "台州队",
       "away": "宁海队",
       "group": "A组",
-      "hs": null,
-      "as": null
+      "hs": 87,
+      "as": 85
     },
     {
       "no": 195,
@@ -2498,6 +2498,22 @@
     }
   ],
   "results": [
+    {
+      "date": "12-23",
+      "home": "台州队",
+      "away": "宁海队",
+      "hs": 87,
+      "as": 85,
+      "group": "A组"
+    },
+    {
+      "date": "12-23",
+      "home": "温州队",
+      "away": "诸暨队",
+      "hs": 81,
+      "as": 72,
+      "group": "C组"
+    },
     {
       "date": "12-22",
       "home": "永康队",
