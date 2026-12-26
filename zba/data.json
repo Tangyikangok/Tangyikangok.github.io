@@ -3,7 +3,7 @@
     "title": "浙BA 2026 城市篮球争霸赛",
     "subtitle": "2026 浙江省城市篮球联赛 · 省级争霸赛",
     "season": "第二届",
-    "updatedAt": "2026-12-26 15:08",
+    "updatedAt": "2026-12-26 22:27",
     "source": "浙江省篮协大数据平台（官方接口实时同步）",
     "note": "小组赛 4 组 × 7 队主客场双循环，共 14 轮 168 场；各组前四晋级 16 强",
     "syncMode": "full",
@@ -14,20 +14,12 @@
       "name": "A组",
       "teams": [
         {
-          "team": "台州队",
-          "w": 12,
-          "l": 4,
-          "pts": 28,
-          "logo": "https://oss.hzjyty.com/upfile/20261210/14cfc4767bed41559b00b4276da2c12c.png?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
-          "rank": 1
-        },
-        {
           "team": "杭州队",
           "w": 10,
           "l": 5,
           "pts": 25,
           "logo": "https://oss.hzjyty.com/upfile/20261210/d6e95129a0fa445491758e126480f70a.png?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
-          "rank": 2
+          "rank": 1
         },
         {
           "team": "安吉队",
@@ -35,7 +27,7 @@
           "l": 7,
           "pts": 23,
           "logo": "https://oss.hzjyty.com/upfile/20261210/5d40d7309b2b4965ad83c123dc11106a.png?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
-          "rank": 3
+          "rank": 2
         },
         {
           "team": "江山队",
@@ -43,7 +35,7 @@
           "l": 8,
           "pts": 20,
           "logo": "https://oss.hzjyty.com/upfile/20261210/3fd94429a898481ba3a72c81e2837135.png?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
-          "rank": 4
+          "rank": 3
         },
         {
           "team": "余姚队",
@@ -51,7 +43,7 @@
           "l": 6,
           "pts": 18,
           "logo": "https://oss.hzjyty.com/upfile/20260831/4c654fea05044cf4a9747d47603b3af0.jpg?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
-          "rank": 5
+          "rank": 4
         },
         {
           "team": "普陀队",
@@ -59,7 +51,7 @@
           "l": 8,
           "pts": 16,
           "logo": "https://oss.hzjyty.com/upfile/20260812/0d3d1a3a3a484bb9a1cd3b4bd7b6ba7a.jpg?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
-          "rank": 6
+          "rank": 5
         },
         {
           "team": "桐乡队",
@@ -67,7 +59,7 @@
           "l": 11,
           "pts": 13,
           "logo": "https://oss.hzjyty.com/upfile/20260812/537405aa744042efbcb24891a7bd3814.png?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
-          "rank": 7
+          "rank": 6
         }
       ]
     },
@@ -137,25 +129,25 @@
       "teams": [
         {
           "team": "温州队",
-          "w": 12,
+          "w": 13,
           "l": 3,
-          "pts": 27,
+          "pts": 29,
           "logo": "https://oss.hzjyty.com/upfile/20261210/c783f4194baf4874ab2a1aabae0e4903.png?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
           "rank": 1
         },
         {
           "team": "宁海队",
-          "w": 11,
+          "w": 12,
           "l": 5,
-          "pts": 27,
+          "pts": 29,
           "logo": "https://oss.hzjyty.com/upfile/20261215/60d198f6db3c47a497c2bef04cf920ab.png?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
           "rank": 2
         },
         {
           "team": "诸暨队",
           "w": 10,
-          "l": 6,
-          "pts": 26,
+          "l": 7,
+          "pts": 27,
           "logo": "https://oss.hzjyty.com/upfile/20261210/c89eda5c73774ca7b5947f2e9506139f.png?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
           "rank": 3
         },
@@ -266,7 +258,7 @@
       "rank": 2,
       "name": "颜谋植",
       "team": "温州队",
-      "pts": 356
+      "pts": 377
     },
     {
       "rank": 3,
@@ -284,37 +276,37 @@
       "rank": 5,
       "name": "徐梓凯",
       "team": "台州队",
-      "pts": 300
+      "pts": 321
     },
     {
       "rank": 6,
+      "name": "孔宣亢",
+      "team": "宁海队",
+      "pts": 292
+    },
+    {
+      "rank": 7,
       "name": "周煜航",
       "team": "江山队",
       "pts": 288
     },
     {
-      "rank": 7,
+      "rank": 8,
       "name": "陈允龙",
       "team": "苍南队",
       "pts": 285
     },
     {
-      "rank": 8,
-      "name": "柳杨杰",
-      "team": "苍南队",
-      "pts": 281
-    },
-    {
       "rank": 9,
       "name": "蒋官洋",
       "team": "诸暨队",
-      "pts": 274
+      "pts": 282
     },
     {
       "rank": 10,
-      "name": "孔宣亢",
-      "team": "宁海队",
-      "pts": 265
+      "name": "柳杨杰",
+      "team": "苍南队",
+      "pts": 281
     }
   ],
   "schedule": [
@@ -666,7 +658,7 @@
       "time": "19:30",
       "home": "台州队",
       "away": "桐乡队",
-      "group": "A组",
+      "group": "",
       "hs": 90,
       "as": 60
     },
@@ -853,7 +845,7 @@
       "time": "19:30",
       "home": "台州队",
       "away": "安吉队",
-      "group": "A组",
+      "group": "",
       "hs": 86,
       "as": 67
     },
@@ -1117,7 +1109,7 @@
       "time": "19:30",
       "home": "台州队",
       "away": "普陀队",
-      "group": "A组",
+      "group": "",
       "hs": 96,
       "as": 82
     },
@@ -1271,7 +1263,7 @@
       "time": "19:30",
       "home": "台州队",
       "away": "杭州队",
-      "group": "A组",
+      "group": "",
       "hs": 78,
       "as": 80
     },
@@ -1645,7 +1637,7 @@
       "time": "19:30",
       "home": "台州队",
       "away": "余姚队",
-      "group": "A组",
+      "group": "",
       "hs": 90,
       "as": 61
     },
@@ -1964,7 +1956,7 @@
       "time": "19:30",
       "home": "台州队",
       "away": "江山队",
-      "group": "A组",
+      "group": "",
       "hs": 84,
       "as": 67
     },
@@ -2239,7 +2231,7 @@
       "time": "19:30",
       "home": "台州队",
       "away": "义乌队",
-      "group": "A组",
+      "group": "",
       "hs": 86,
       "as": 68
     },
@@ -2393,7 +2385,7 @@
       "time": "19:30",
       "home": "台州队",
       "away": "义乌队",
-      "group": "A组",
+      "group": "",
       "hs": 72,
       "as": 65
     },
@@ -2448,7 +2440,7 @@
       "time": "19:30",
       "home": "台州队",
       "away": "宁海队",
-      "group": "A组",
+      "group": "",
       "hs": 87,
       "as": 85
     },
@@ -2482,8 +2474,8 @@
       "home": "诸暨队",
       "away": "温州队",
       "group": "C组",
-      "hs": null,
-      "as": null
+      "hs": 63,
+      "as": 79
     },
     {
       "no": 198,
@@ -2493,8 +2485,8 @@
       "home": "宁海队",
       "away": "台州队",
       "group": "C组",
-      "hs": null,
-      "as": null
+      "hs": 101,
+      "as": 94
     },
     {
       "no": 199,
@@ -2506,9 +2498,36 @@
       "group": "B组",
       "hs": null,
       "as": null
+    },
+    {
+      "no": 200,
+      "round": "第17轮",
+      "date": "12-29",
+      "time": "19:30",
+      "home": "台州队",
+      "away": "宁海队",
+      "group": "",
+      "hs": null,
+      "as": null
     }
   ],
   "results": [
+    {
+      "date": "12-26",
+      "home": "宁海队",
+      "away": "台州队",
+      "hs": 101,
+      "as": 94,
+      "group": "C组"
+    },
+    {
+      "date": "12-26",
+      "home": "诸暨队",
+      "away": "温州队",
+      "hs": 63,
+      "as": 79,
+      "group": "C组"
+    },
     {
       "date": "12-25",
       "home": "富阳队",
@@ -2531,7 +2550,7 @@
       "away": "宁海队",
       "hs": 87,
       "as": 85,
-      "group": "A组"
+      "group": ""
     },
     {
       "date": "12-23",
@@ -2571,7 +2590,7 @@
       "away": "义乌队",
       "hs": 72,
       "as": 65,
-      "group": "A组"
+      "group": ""
     },
     {
       "date": "12-17",
@@ -2683,7 +2702,7 @@
       "away": "义乌队",
       "hs": 86,
       "as": 68,
-      "group": "A组"
+      "group": ""
     },
     {
       "date": "12-11",
@@ -2883,7 +2902,7 @@
       "away": "江山队",
       "hs": 84,
       "as": 67,
-      "group": "A组"
+      "group": ""
     },
     {
       "date": "11-26",
@@ -3115,7 +3134,7 @@
       "away": "余姚队",
       "hs": 90,
       "as": 61,
-      "group": "A组"
+      "group": ""
     },
     {
       "date": "11-09",
@@ -3387,7 +3406,7 @@
       "away": "杭州队",
       "hs": 78,
       "as": 80,
-      "group": "A组"
+      "group": ""
     },
     {
       "date": "10-27",
@@ -3499,7 +3518,7 @@
       "away": "普陀队",
       "hs": 96,
       "as": 82,
-      "group": "A组"
+      "group": ""
     },
     {
       "date": "10-18",
@@ -3691,7 +3710,7 @@
       "away": "安吉队",
       "hs": 86,
       "as": 67,
-      "group": "A组"
+      "group": ""
     },
     {
       "date": "10-04",
@@ -3827,7 +3846,7 @@
       "away": "桐乡队",
       "hs": 90,
       "as": 60,
-      "group": "A组"
+      "group": ""
     },
     {
       "date": "09-25",
