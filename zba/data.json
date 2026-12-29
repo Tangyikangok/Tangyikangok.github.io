@@ -3,7 +3,7 @@
     "title": "浙BA 2026 城市篮球争霸赛",
     "subtitle": "2026 浙江省城市篮球联赛 · 省级争霸赛",
     "season": "第二届",
-    "updatedAt": "2026-12-29 16:04",
+    "updatedAt": "2026-12-29 22:27",
     "source": "浙江省篮协大数据平台（官方接口实时同步）",
     "note": "小组赛 4 组 × 7 队主客场双循环，共 14 轮 168 场；各组前四晋级 16 强",
     "syncMode": "full",
@@ -128,19 +128,19 @@
       "name": "C组",
       "teams": [
         {
+          "team": "宁海队",
+          "w": 12,
+          "l": 6,
+          "pts": 30,
+          "logo": "https://oss.hzjyty.com/upfile/20261215/60d198f6db3c47a497c2bef04cf920ab.png?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
+          "rank": 1
+        },
+        {
           "team": "温州队",
           "w": 13,
           "l": 3,
           "pts": 29,
           "logo": "https://oss.hzjyty.com/upfile/20261210/c783f4194baf4874ab2a1aabae0e4903.png?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
-          "rank": 1
-        },
-        {
-          "team": "宁海队",
-          "w": 12,
-          "l": 5,
-          "pts": 29,
-          "logo": "https://oss.hzjyty.com/upfile/20261215/60d198f6db3c47a497c2bef04cf920ab.png?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
           "rank": 2
         },
         {
@@ -282,7 +282,7 @@
       "rank": 6,
       "name": "孔宣亢",
       "team": "宁海队",
-      "pts": 292
+      "pts": 301
     },
     {
       "rank": 7,
@@ -2507,11 +2507,19 @@
       "home": "台州队",
       "away": "宁海队",
       "group": "",
-      "hs": null,
-      "as": null
+      "hs": 94,
+      "as": 81
     }
   ],
   "results": [
+    {
+      "date": "12-29",
+      "home": "台州队",
+      "away": "宁海队",
+      "hs": 94,
+      "as": 81,
+      "group": ""
+    },
     {
       "date": "12-28",
       "home": "永康队",
