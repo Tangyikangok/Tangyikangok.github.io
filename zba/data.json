@@ -3,7 +3,7 @@
     "title": "浙BA 2026 城市篮球争霸赛",
     "subtitle": "2026 浙江省城市篮球联赛 · 省级争霸赛",
     "season": "第二届",
-    "updatedAt": "2027-01-01 16:01",
+    "updatedAt": "2027-01-01 22:27",
     "source": "浙江省篮协大数据平台（官方接口实时同步）",
     "note": "小组赛 4 组 × 7 队主客场双循环，共 14 轮 168 场；各组前四晋级 16 强",
     "syncMode": "full",
@@ -190,17 +190,17 @@
       "teams": [
         {
           "team": "苍南队",
-          "w": 14,
+          "w": 15,
           "l": 3,
-          "pts": 31,
+          "pts": 33,
           "logo": "https://oss.hzjyty.com/upfile/20261210/2b887c03c2174041a0fcc55927076436.png?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
           "rank": 1
         },
         {
           "team": "富阳队",
           "w": 13,
-          "l": 4,
-          "pts": 30,
+          "l": 5,
+          "pts": 31,
           "logo": "https://oss.hzjyty.com/upfile/20261210/cd58b475fc99436d8195b072ece68bf7.png?x-oss-process=image/interlace,1/resize,m_lfit,w_800,h_800/format,webp",
           "rank": 2
         },
@@ -280,33 +280,33 @@
     },
     {
       "rank": 6,
+      "name": "柳杨杰",
+      "team": "苍南队",
+      "pts": 310
+    },
+    {
+      "rank": 7,
+      "name": "陈允龙",
+      "team": "苍南队",
+      "pts": 308
+    },
+    {
+      "rank": 8,
       "name": "孔宣亢",
       "team": "宁海队",
       "pts": 301
     },
     {
-      "rank": 7,
+      "rank": 9,
       "name": "周煜航",
       "team": "江山队",
       "pts": 288
     },
     {
-      "rank": 8,
-      "name": "陈允龙",
-      "team": "苍南队",
-      "pts": 285
-    },
-    {
-      "rank": 9,
+      "rank": 10,
       "name": "蒋官洋",
       "team": "诸暨队",
       "pts": 282
-    },
-    {
-      "rank": 10,
-      "name": "柳杨杰",
-      "team": "苍南队",
-      "pts": 281
     }
   ],
   "schedule": [
@@ -318,8 +318,8 @@
       "home": "苍南队",
       "away": "富阳队",
       "group": "D组",
-      "hs": null,
-      "as": null
+      "hs": 86,
+      "as": 81
     },
     {
       "no": 2,
@@ -4155,6 +4155,14 @@
       "hs": 63,
       "as": 79,
       "group": "A组"
+    },
+    {
+      "date": "01-01",
+      "home": "苍南队",
+      "away": "富阳队",
+      "hs": 86,
+      "as": 81,
+      "group": "D组"
     }
   ]
 }
